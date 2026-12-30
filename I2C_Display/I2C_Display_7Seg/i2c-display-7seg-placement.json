@@ -1,0 +1,558 @@
+{
+ "project": "I2C display board (4-digit clock display)",
+ "revision": "4",
+ "architecture": "display-board-architecture.json",
+ "board": {
+  "width": 50,
+  "height": 33,
+  "corner_radius": 1.5,
+  "layers": 2,
+  "thickness_mm": 1.6,
+  "edge_clearance_mm": 0.5,
+  "fit_mode": "free",
+  "mechanical_source": null,
+  "datum": "top-left",
+  "outline": null,
+  "cutouts": []
+ },
+ "assembly": {
+  "channel": "own assembly",
+  "smt_sides": "bottom",
+  "tp_side": "B",
+  "tp_min_pitch_mm": 2.54,
+  "tp_edge_clearance_mm": 3.0
+ },
+ "silkscreen": {
+  "height_mm": 0.8,
+  "width_mm": 0.7,
+  "thickness_mm": 0.15,
+  "hide_mechanical_refs": true,
+  "hide_user_labeled_refs": true,
+  "keep_values_hidden": true,
+  "hide_if_blocked": true
+ },
+ "silk_labels": [
+  {
+   "text": "5V",
+   "side": "F",
+   "x": 38.75,
+   "y": 4.9,
+   "rot": 0,
+   "height_mm": 0.9,
+   "width_mm": 0.75
+  },
+  {
+   "text": "SDA",
+   "side": "F",
+   "x": 36.25,
+   "y": 4.9,
+   "rot": 0,
+   "height_mm": 0.9,
+   "width_mm": 0.75
+  },
+  {
+   "text": "GND",
+   "side": "F",
+   "x": 33.75,
+   "y": 4.9,
+   "rot": 0,
+   "height_mm": 0.9,
+   "width_mm": 0.75
+  },
+  {
+   "text": "SCL",
+   "side": "F",
+   "x": 31.25,
+   "y": 4.9,
+   "rot": 0,
+   "height_mm": 0.9,
+   "width_mm": 0.75
+  }
+ ],
+ "mounting_holes": [
+  {
+   "id": "H1",
+   "x": 3.35,
+   "y": 3.35,
+   "drill_mm": 3.2,
+   "keepout_d_mm": 6.2,
+   "plated": false
+  },
+  {
+   "id": "H2",
+   "x": 46.65,
+   "y": 3.35,
+   "drill_mm": 3.2,
+   "keepout_d_mm": 6.2,
+   "plated": false
+  },
+  {
+   "id": "H3",
+   "x": 3.35,
+   "y": 29.65,
+   "drill_mm": 3.2,
+   "keepout_d_mm": 6.2,
+   "plated": false
+  },
+  {
+   "id": "H4",
+   "x": 46.65,
+   "y": 29.65,
+   "drill_mm": 3.2,
+   "keepout_d_mm": 6.2,
+   "plated": false
+  }
+ ],
+ "domains": [
+  {
+   "id": "lv",
+   "label": "SELV 5 V / 3.3 V",
+   "hazard": false
+  }
+ ],
+ "isolation_barriers": [],
+ "zones": [],
+ "keepouts": [],
+ "components": [
+  {
+   "ref": "C1",
+   "value": "10uF 25V",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "domain": "lv",
+   "category": "other",
+   "role": "decoupling",
+   "mount": "smd",
+   "side": "B",
+   "x": 38.0,
+   "y": 8.75,
+   "rot": 270.0,
+   "w": 2.96,
+   "h": 1.46,
+   "pin1": "tl",
+   "target": "U1",
+   "target_pin": "U1.20"
+  },
+  {
+   "ref": "C2",
+   "value": "10uF 25V",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "domain": "lv",
+   "category": "other",
+   "role": "decoupling",
+   "mount": "smd",
+   "side": "B",
+   "x": 36.25,
+   "y": 8.75,
+   "rot": 270.0,
+   "w": 2.96,
+   "h": 1.46,
+   "pin1": "tl",
+   "target": "U1",
+   "target_pin": "U1.20"
+  },
+  {
+   "ref": "DS1",
+   "value": "KW4-56NCLB-P",
+   "footprint": "I2C_Display_7Seg:LED_7Seg_4Digit_0.56in_Clock_14pin",
+   "domain": "lv",
+   "category": "other",
+   "role": "indicator",
+   "mount": "smd",
+   "side": "F",
+   "x": 25.0,
+   "y": 16.5,
+   "rot": 0.0,
+   "w": 51.2,
+   "h": 20.0,
+   "pin1": "tl",
+   "locked": true,
+   "edge_ok": true,
+   "height_mm": 8,
+   "note": "Through-hole part whose body sits only on the front. Declared smd so parts may sit behind it; its 14 pins are checked on the real pads by the reviewer and DRC."
+  },
+  {
+   "ref": "J1",
+   "value": "RIBBON IN",
+   "footprint": "I2C_Display_7Seg:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+   "domain": "lv",
+   "category": "other",
+   "role": "edge_connector",
+   "mount": "tht",
+   "side": "B",
+   "x": 35.0,
+   "y": 3.025,
+   "rot": 180.0,
+   "w": 13.4,
+   "h": 6.75,
+   "pin1": "tl",
+   "fp_offset": [
+    3.75,
+    0.525
+   ],
+   "locked": true,
+   "height_mm": 7
+  },
+  {
+   "ref": "RN1",
+   "value": "150R x4",
+   "footprint": "I2C_Display_7Seg:R_Array_Convex_4x0603",
+   "domain": "lv",
+   "category": "other",
+   "role": "passive",
+   "mount": "smd",
+   "side": "B",
+   "x": 23.25,
+   "y": 5.0,
+   "rot": 180.0,
+   "w": 3.1,
+   "h": 3.7,
+   "pin1": "tl"
+  },
+  {
+   "ref": "RN2",
+   "value": "150R x4",
+   "footprint": "I2C_Display_7Seg:R_Array_Convex_4x0603",
+   "domain": "lv",
+   "category": "other",
+   "role": "passive",
+   "mount": "smd",
+   "side": "B",
+   "x": 22.75,
+   "y": 13.0,
+   "rot": 180.0,
+   "w": 3.1,
+   "h": 3.7,
+   "pin1": "tl"
+  },
+  {
+   "ref": "TP1",
+   "value": "+5V_D",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "domain": "lv",
+   "category": "other",
+   "role": "testpoint",
+   "mount": "pad",
+   "side": "B",
+   "x": 42.0,
+   "y": 9.75,
+   "rot": 0.0,
+   "w": 2.5,
+   "h": 2.5,
+   "pin1": "tl"
+  },
+  {
+   "ref": "TP2",
+   "value": "GND",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "domain": "lv",
+   "category": "other",
+   "role": "testpoint",
+   "mount": "pad",
+   "side": "B",
+   "x": 41.75,
+   "y": 21.0,
+   "rot": 0.0,
+   "w": 2.5,
+   "h": 2.5,
+   "pin1": "tl"
+  },
+  {
+   "ref": "TP3",
+   "value": "DISP_SDA",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "domain": "lv",
+   "category": "other",
+   "role": "testpoint",
+   "mount": "pad",
+   "side": "B",
+   "x": 42.0,
+   "y": 12.5,
+   "rot": 0.0,
+   "w": 2.5,
+   "h": 2.5,
+   "pin1": "tl"
+  },
+  {
+   "ref": "TP4",
+   "value": "DISP_SCL",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "domain": "lv",
+   "category": "other",
+   "role": "testpoint",
+   "mount": "pad",
+   "side": "B",
+   "x": 41.95,
+   "y": 15.4,
+   "rot": 0.0,
+   "w": 2.5,
+   "h": 2.5,
+   "pin1": "tl"
+  },
+  {
+   "ref": "U1",
+   "value": "HT16K33A-20SOP",
+   "footprint": "I2C_Display_7Seg:SOP-20_7.5x12.8mm_P1.27mm",
+   "domain": "lv",
+   "category": "other",
+   "role": "ic",
+   "mount": "smd",
+   "side": "B",
+   "x": 31.75,
+   "y": 16.5,
+   "rot": 90.0,
+   "w": 11.6,
+   "h": 13.3,
+   "pin1": "tl",
+   "height_mm": 2.65
+  },
+  {
+   "ref": "FID1",
+   "value": "Fiducial",
+   "footprint": "Fiducial:Fiducial_1mm_Mask2mm",
+   "domain": "lv",
+   "category": "other",
+   "role": "fiducial",
+   "mount": "smd",
+   "side": "B",
+   "x": 6.25,
+   "y": 12.5,
+   "rot": 0.0,
+   "w": 2.5,
+   "h": 2.5,
+   "pin1": "tl"
+  },
+  {
+   "ref": "FID2",
+   "value": "Fiducial",
+   "footprint": "Fiducial:Fiducial_1mm_Mask2mm",
+   "domain": "lv",
+   "category": "other",
+   "role": "fiducial",
+   "mount": "smd",
+   "side": "B",
+   "x": 43.0,
+   "y": 26.0,
+   "rot": 0.0,
+   "w": 2.5,
+   "h": 2.5,
+   "pin1": "tl"
+  },
+  {
+   "ref": "FID3",
+   "value": "Fiducial",
+   "footprint": "Fiducial:Fiducial_1mm_Mask2mm",
+   "domain": "lv",
+   "category": "other",
+   "role": "fiducial",
+   "mount": "smd",
+   "side": "B",
+   "x": 11.0,
+   "y": 26.75,
+   "rot": 0.0,
+   "w": 2.5,
+   "h": 2.5,
+   "pin1": "tl"
+  }
+ ],
+ "protection_chains": [],
+ "nets": [
+  {
+   "name": "+5V_D",
+   "kind": "power",
+   "pins": [
+    "C1",
+    "C2",
+    "J1",
+    "TP1",
+    "U1"
+   ]
+  },
+  {
+   "name": "/COLON_K",
+   "kind": "signal",
+   "pins": [
+    "DS1",
+    "U1"
+   ]
+  },
+  {
+   "name": "/DIG1_K",
+   "kind": "signal",
+   "pins": [
+    "DS1",
+    "U1"
+   ]
+  },
+  {
+   "name": "/DIG2_K",
+   "kind": "signal",
+   "pins": [
+    "DS1",
+    "U1"
+   ]
+  },
+  {
+   "name": "/DIG3_K",
+   "kind": "signal",
+   "pins": [
+    "DS1",
+    "U1"
+   ]
+  },
+  {
+   "name": "/DIG4_K",
+   "kind": "signal",
+   "pins": [
+    "DS1",
+    "U1"
+   ]
+  },
+  {
+   "name": "/ROW0",
+   "kind": "signal",
+   "pins": [
+    "RN1",
+    "U1"
+   ]
+  },
+  {
+   "name": "/ROW1",
+   "kind": "signal",
+   "pins": [
+    "RN1",
+    "U1"
+   ]
+  },
+  {
+   "name": "/ROW2",
+   "kind": "signal",
+   "pins": [
+    "RN1",
+    "U1"
+   ]
+  },
+  {
+   "name": "/ROW3",
+   "kind": "signal",
+   "pins": [
+    "RN1",
+    "U1"
+   ]
+  },
+  {
+   "name": "/ROW4",
+   "kind": "signal",
+   "pins": [
+    "RN2",
+    "U1"
+   ]
+  },
+  {
+   "name": "/ROW5",
+   "kind": "signal",
+   "pins": [
+    "RN2",
+    "U1"
+   ]
+  },
+  {
+   "name": "/ROW6",
+   "kind": "signal",
+   "pins": [
+    "RN2",
+    "U1"
+   ]
+  },
+  {
+   "name": "/ROW7",
+   "kind": "signal",
+   "pins": [
+    "RN2",
+    "U1"
+   ]
+  },
+  {
+   "name": "/SEG_A",
+   "kind": "signal",
+   "pins": [
+    "DS1",
+    "RN1"
+   ]
+  },
+  {
+   "name": "/SEG_B",
+   "kind": "signal",
+   "pins": [
+    "DS1",
+    "RN1"
+   ]
+  },
+  {
+   "name": "/SEG_C",
+   "kind": "signal",
+   "pins": [
+    "DS1",
+    "RN1"
+   ]
+  },
+  {
+   "name": "/SEG_D",
+   "kind": "signal",
+   "pins": [
+    "DS1",
+    "RN1"
+   ]
+  },
+  {
+   "name": "/SEG_DP",
+   "kind": "signal",
+   "pins": [
+    "DS1",
+    "RN2"
+   ]
+  },
+  {
+   "name": "/SEG_E",
+   "kind": "signal",
+   "pins": [
+    "DS1",
+    "RN2"
+   ]
+  },
+  {
+   "name": "/SEG_F",
+   "kind": "signal",
+   "pins": [
+    "DS1",
+    "RN2"
+   ]
+  },
+  {
+   "name": "/SEG_G",
+   "kind": "signal",
+   "pins": [
+    "DS1",
+    "RN2"
+   ]
+  },
+  {
+   "name": "DISP_SCL",
+   "kind": "signal",
+   "pins": [
+    "J1",
+    "TP4",
+    "U1"
+   ]
+  },
+  {
+   "name": "DISP_SDA",
+   "kind": "signal",
+   "pins": [
+    "J1",
+    "TP3",
+    "U1"
+   ]
+  }
+ ],
+ "waivers": []
+}

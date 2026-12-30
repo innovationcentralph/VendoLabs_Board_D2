@@ -1,0 +1,405 @@
+{
+ "project": "I2C 16-Digit Display System: display board",
+ "revision": "H",
+ "summary": "One main board with two chainable I2C ports, plus four identical display boards on 4-wire ribbons. The displays run from their own 5 V supply on a screw terminal; the MCU's 5 V powers only the logic. Each display board lights 4 digits, 4 decimal points and a colon. No firmware on any board.",
+ "assumptions": [
+  "Four display boards per main board, 4 digits each",
+  "Ribbon 20 to 50 cm, 26 AWG or thicker; I2C cable up to 30 cm, 22 AWG; all inside one enclosure",
+  "Indoor use, 40 °C ambient + 10 °C inside the box",
+  "LED Vf 1.7 to 2.6 V (datasheet: 2.0 typ, 2.6 max at 20 mA); driver ROW output 50 to 100 Ω, COM 1.2 to 1.9 Ω, taken from datasheet I-V points",
+  "Driver duty is 1/9. Average with everything lit: 264 mA per main board. Typical text: about 115 mA",
+  "The four drivers scan independently, so their 1 ms peaks can line up: 548 mA",
+  "Display supply: 4.75 to 5.25 V at J3, 1 A or more per main board. Wire it with 22 AWG up to 1 m, or 18 AWG up to 2.5 m",
+  "The two 5 V supplies are never joined on the board; their grounds are",
+  "Address header J4: pin 1 = A0, pin 2 = GND, pin 3 = A1. Boards ship with the jumper on 2-3 (board 1, 0x71)",
+  "For more than 3 main boards, solder pad JP3 (A2 high) gives 0x75, 0x76 and 0x77 from the same three jumper positions",
+  "4 or more main boards also need 4.7 kΩ pull-ups on the MCU board",
+  "If the display supply is off, opening a channel can hold the bus low. Firmware pulses INT, then retries",
+  "Firmware sets the drivers up again after any display power loss, for example by refreshing the settings every few seconds",
+  "The colon is one light (both dots together) on display pins 7 and 8",
+  "Close one pull-up pair in the whole chain: JP11/JP12 on the MCU board, or JP1/JP2 on one main board",
+  "Ports A and B are identical, in J10 order, so either can be in or out. Use straight cables only (pin 1 to pin 1). On the MCU board use J10: J11 is mirrored and a straight cable from it swaps +5V and GND",
+  "Firmware, per display: open its channel at the board address (0x71 for board 1), then use a standard HT16K33 library at 0x70; close all channels when done",
+  "LDO thermal resistance 400 °C/W, inferred from its 250 mW rating"
+ ],
+ "open_questions": [
+  {
+   "q": "Is the display you buy the 14-pin KW4-56NCLB-P, or an exact match?",
+   "guess": "Yes. The -NALB- version is common anode and won't work"
+  },
+  {
+   "q": "Which 5 V supply will feed the displays?",
+   "guess": "A 5 V, 2 A adapter or module per main board"
+  },
+  {
+   "q": "How many main boards will you chain?",
+   "guess": "1 to 3; 6 at most"
+  },
+  {
+   "q": "Is it viewed in bright light or sunlight?",
+   "guess": "No, indoor only"
+  },
+  {
+   "q": "Is anything else on the bus at 0x70 to 0x77?",
+   "guess": "No"
+  }
+ ],
+ "risks": [
+  "A 12 V supply on J3 will probably destroy the display drivers. Accepted: the terminal is marked 5 V ONLY and a wrong supply is the installer's responsibility.",
+  "The common 12-pin displays look the same but cannot light the colon and all decimal points separately. Check that samples have 14 pins before ordering 400.",
+  "HT16K33A comes from one maker (Holtek), and its 28-pin version is already out of stock. Buy all 440 together.",
+  "Two devices share 0x70 only while a channel is open. Firmware must close every channel before opening one on another main board."
+ ],
+ "decisions": [
+  {
+   "decision": "One resistor value and one ceramic value",
+   "why": "4.7 kΩ and 10 µF 0603 do every job except the segment resistors. SMD part types drop from 21 to 12 across both boards, so few feeders are needed",
+   "alternatives": "Textbook values: 9 more reels for no functional gain"
+  },
+  {
+   "decision": "Separate 5 V supply for the displays",
+   "why": "The MCU board now supplies under 5 mA per main board instead of 550 mA peaks, and chaining no longer drops the display voltage",
+   "alternatives": "One supply from the MCU board: cheaper, but 800 mA per board and 3 boards at most"
+  },
+  {
+   "decision": "P-FET for reverse polarity, not a diode",
+   "why": "Drops 0.05 V. A Schottky diode drops about 0.4 V, which would leave the drivers under their 4.5 V minimum",
+   "alternatives": "Schottky diode: a few cents less, but fails at 4.75 V in"
+  },
+  {
+   "decision": "Driver, resistors and capacitors go on the display board",
+   "why": "Only 4 wires cross the ribbon: 5 V, GND, SDA, SCL. The LED scan currents stay on the display board",
+   "alternatives": "Driver on the main board needs 13 wires per ribbon carrying switched LED current"
+  },
+  {
+   "decision": "HT16K33A-20SOP instead of TM1650",
+   "why": "You asked for a colon plus 4 decimal points: 33 lights or more. TM1650 stops at 32. This chip drives 64, is true I2C and has ready libraries",
+   "alternatives": "TM1650 + I/O expander: about USD 0.20 more per display board"
+  },
+  {
+   "decision": "I2C switch stays on the main board",
+   "why": "Every display board is identical, with no address to set; the port decides its position",
+   "alternatives": "24-pin HT16K33A has address pins, but LCSC shows 2 in stock"
+  },
+  {
+   "decision": "Board address from one 3-pin header and one jumper",
+   "why": "Cheapest option that needs no soldering: about USD 0.05. All three positions give a valid address, even with the jumper missing",
+   "alternatives": "3-way DIP switch: up to 7 boards, about USD 0.10-0.20"
+  },
+  {
+   "decision": "Bus pull-ups behind solder jumpers, one board only",
+   "why": "4.7 kΩ on every board would overload the bus from the third board on. One fitted pair keeps the load the same at any chain length",
+   "alternatives": "10 kΩ on every board: no setting, but too strong beyond 4 boards"
+  },
+  {
+   "decision": "One resettable fuse on the display input",
+   "why": "A pinched ribbon or shorted board trips it instead of overheating the wiring",
+   "alternatives": "One fuse per port: isolates faults better, about USD 0.15 more"
+  }
+ ],
+ "build": {
+  "boards": 100,
+  "channel": "Own assembly",
+  "stage": "production"
+ },
+ "sourcing": [
+  {
+   "part": "HT16K33A-20SOP",
+   "lcsc": "C5444733",
+   "status": "OK",
+   "cover": 15,
+   "tier": 1,
+   "checked": "2026-12-23",
+   "note": "6,174 in stock, USD 0.351 at 114+. 4 per set. Single source"
+  },
+  {
+   "part": "TCA9548APWR (TI)",
+   "lcsc": "C130026",
+   "status": "OK",
+   "cover": 247,
+   "tier": 1,
+   "checked": "2026-10-30",
+   "note": "24,752 on a saved page, USD 0.52 at 100+"
+  },
+  {
+   "part": "1206L110THYR (Littelfuse)",
+   "lcsc": "C126818",
+   "status": "OK",
+   "cover": 209,
+   "tier": 1,
+   "checked": "2026-12-23",
+   "note": "20,910, saved page"
+  },
+  {
+   "part": "AO3401A (AOS)",
+   "lcsc": "C15127",
+   "status": "OK",
+   "cover": 2812,
+   "tier": 1,
+   "checked": "2026-12-23",
+   "note": "281,220 or more on saved pages, about USD 0.06-0.08"
+  },
+  {
+   "part": "SMAJ5.0A (Littelfuse)",
+   "lcsc": "C83329",
+   "status": "OK",
+   "cover": 336,
+   "tier": 1,
+   "checked": "2026-12-23",
+   "note": "33,660, saved page, from USD 0.055"
+  },
+  {
+   "part": "RVT1C101M0605 100 µF 16 V (ROQANG)",
+   "lcsc": "C72475",
+   "status": "OK",
+   "cover": 1540,
+   "tier": 3,
+   "checked": "2026-12-23",
+   "note": "154,040 or more on saved pages, USD 0.03"
+  },
+  {
+   "part": "KF301-5.0-2P screw terminal",
+   "lcsc": "C474881",
+   "status": "OK",
+   "cover": 770,
+   "tier": 3,
+   "checked": "2026-12-23",
+   "note": "77,025, saved page, USD 0.06-0.10; 14-22 AWG"
+  },
+  {
+   "part": "XC6206P332MR-G",
+   "lcsc": "C5446",
+   "status": "OK",
+   "cover": 7052,
+   "tier": 1,
+   "checked": "2026-12-19",
+   "note": "Torex"
+  },
+  {
+   "part": "B4B-XH-A(LF)(SN)",
+   "lcsc": "C144395",
+   "status": "OK",
+   "cover": 102,
+   "tier": 1,
+   "checked": "2026-12-23",
+   "note": "82,000 or more on saved pages; 8 per set"
+  },
+  {
+   "part": "B5B-XH-A(LF)(SN)",
+   "lcsc": "C157991",
+   "status": "OK",
+   "cover": 172,
+   "tier": 1,
+   "checked": "2026-12-23",
+   "note": "2 per set; saved page"
+  },
+  {
+   "part": "SRV05-4 (MSKSEMI)",
+   "lcsc": "C2836319",
+   "status": "OK",
+   "cover": 2236,
+   "tier": 3,
+   "checked": "2026-12-23",
+   "note": "447,360 in stock; 2 per set"
+  },
+  {
+   "part": "3-pin 2.54 mm header (BOOMELE)",
+   "lcsc": "C49257",
+   "status": "OK",
+   "cover": 1792,
+   "tier": 3,
+   "checked": "2026-12-23",
+   "note": "179,260 or more on saved pages, USD 0.023-0.029"
+  },
+  {
+   "part": "KW4-56NCLB-P display (LuckyLight)",
+   "lcsc": "",
+   "status": "unknown",
+   "cover": null,
+   "tier": null,
+   "checked": "2026-12-23",
+   "note": "Not found on LCSC; Adafruit 865 is this part at USD 3.16 (100+), too dear. Get a factory quote"
+  },
+  {
+   "part": "4.7 kΩ 0603",
+   "lcsc": "C23162",
+   "status": "OK",
+   "cover": 5600,
+   "tier": 2,
+   "checked": "2026-12-21",
+   "note": "10.6 M in stock"
+  },
+  {
+   "part": "10 µF 25 V 0603 (Samsung)",
+   "lcsc": "C96446",
+   "status": "OK",
+   "cover": 74,
+   "tier": 1,
+   "checked": "2026-12-21",
+   "note": "122,880 in stock"
+  },
+  {
+   "part": "150 Ω × 4 array 0603",
+   "lcsc": "C11996",
+   "status": "OK",
+   "cover": 26,
+   "tier": 2,
+   "checked": "2026-12-23",
+   "note": "23,600 in stock"
+  }
+ ],
+ "environment": {
+  "ambient_max_C": 40,
+  "ambient_min_C": 0,
+  "enclosure_rise_C": 10
+ },
+ "domains": [
+  {
+   "id": "d1",
+   "label": "Display board 1 (boards 2-4 are identical)"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "jd",
+   "name": "Ribbon input (J1)",
+   "category": "field",
+   "zone": "peripheral",
+   "col": 6,
+   "row": 0,
+   "part": "JST XH B4B-XH-A, 4 pin",
+   "specs": [
+    "2 × 10 µF next to the driver",
+    "Test pads: 5V, GND, SDA, SCL"
+   ],
+   "domain": "d1",
+   "io_v": 5.0,
+   "waive": "Internal ribbon"
+  },
+  {
+   "id": "drv",
+   "name": "LED driver (U1)",
+   "category": "processing",
+   "zone": "peripheral",
+   "col": 7,
+   "row": 0,
+   "part": "HT16K33A-20SOP",
+   "specs": [
+    "8 rows × 8 commons, true I2C, 0x70",
+    "VDD 20, SDA 19, SCL 18, VSS 1",
+    "Digits COM0, 1, 3, 4; colon COM2"
+   ],
+   "domain": "d1",
+   "alt": "VK16K33C (SOP-20)",
+   "io_v": 5.0
+  },
+  {
+   "id": "rn",
+   "name": "Segment resistors (RN1-2)",
+   "category": "other",
+   "zone": "peripheral",
+   "col": 8,
+   "row": 0,
+   "part": "2 × 150 Ω × 4 array, 0603×4",
+   "specs": [
+    "One per segment line",
+    "Do not go below 150 Ω"
+   ],
+   "domain": "d1",
+   "passive": true
+  },
+  {
+   "id": "ds",
+   "name": "4-digit display (DS1)",
+   "category": "user",
+   "zone": "edge_out",
+   "col": 9,
+   "row": 0,
+   "part": "KW4-56NCLB-P type, 0.56 in red, CC",
+   "specs": [
+    "Digits 14, 11, 10, 6; colon 7 (-), 8 (+)",
+    "a-g, dp: 13, 9, 4, 2, 1, 12, 5, 3",
+    "Colon anode ties to segment b"
+   ],
+   "domain": "d1",
+   "passive": true
+  }
+ ],
+ "connections": [
+  {
+   "from": "jd",
+   "to": "drv",
+   "kind": "power",
+   "label": "5 V · 137 mA peak"
+  },
+  {
+   "from": "jd",
+   "to": "drv",
+   "kind": "data",
+   "label": "SDA/SCL · 5 V",
+   "protocol": "I2C",
+   "voltage": 5,
+   "dir": "both"
+  },
+  {
+   "from": "drv",
+   "to": "rn",
+   "kind": "gpio",
+   "label": "ROW0-7 · a-g, dp",
+   "voltage": 5
+  },
+  {
+   "from": "rn",
+   "to": "ds",
+   "kind": "gpio",
+   "label": "8 anodes",
+   "voltage": 5
+  },
+  {
+   "from": "drv",
+   "to": "ds",
+   "kind": "gpio",
+   "label": "COM0-4 · 5 cathodes",
+   "voltage": 5
+  }
+ ],
+ "rails": [
+  {
+   "id": "5vd",
+   "name": "+5V_D",
+   "source": "qrev",
+   "parent": null,
+   "type": "switch",
+   "vin": 5.0,
+   "vout": 5.0,
+   "rating_mA": 4000,
+   "vout_tol": 0.08,
+   "vin_range": [
+    2.5,
+    12
+   ],
+   "derating": [
+    [
+     25,
+     100
+    ],
+    [
+     70,
+     80
+    ]
+   ],
+   "part": "AO3401A",
+   "datasheet": "AO3401A: -30 V, -4.0 A at 25 °C, 60 mΩ max at 4.5 V gate drive, ±12 V gate limit",
+   "loads": [
+    {
+     "block": "drv",
+     "typ_mA": 28,
+     "max_mA": 137,
+     "avg_mA": 66,
+     "basis": "estimate",
+     "note": "max = 1 ms peaks, all segments of a digit lit; avg = everything lit"
+    }
+   ]
+  }
+ ]
+}

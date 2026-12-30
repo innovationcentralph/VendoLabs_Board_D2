@@ -1,0 +1,34 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-24T16:43:07+0800",
+    "kicad_version": "9.0.4",
+    "schematic_parity": [],
+    "source": "I2C_Display_Main.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 108.5
+                    },
+                    "uuid": "0f5f9319-1213-465e-8d48-54009ced958c"
+                },
+                {
+                    "description": "Segment of J1 on F.Silkscreen",
+                    "pos": {
+                        "x": 99.85,
+                        "y": 88.85
+                    },
+                    "uuid": "529de02d-8cfd-4eaf-b4ae-c9a43dc99c7a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        }
+    ]
+}

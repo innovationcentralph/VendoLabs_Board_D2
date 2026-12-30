@@ -1,0 +1,6 @@
+"Designator","Value","Footprint","LCSC","MPN","Manufacturer","Qty","DNP"
+"C1,C2","10uF 25V","Capacitor_SMD:C_0603_1608Metric","C96446","CL10A106MA8NRNC","Samsung","2",""
+"DS1","KW4-56NCLB-P","I2C_Display_7Seg:LED_7Seg_4Digit_0.56in_Clock_14pin","","KW4-56NCLB-P","Luckylight","1",""
+"J1","RIBBON IN","I2C_Display_7Seg:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical","C144395","B4B-XH-A(LF)(SN)","JST","1",""
+"RN1,RN2","150R x4","I2C_Display_7Seg:R_Array_Convex_4x0603","C11996","4D03WGJ0151T5E","UNI-ROYAL","2",""
+"U1","HT16K33A-20SOP","I2C_Display_7Seg:SOP-20_7.5x12.8mm_P1.27mm","C5444733","HT16K33A-20SOP","Holtek","1",""

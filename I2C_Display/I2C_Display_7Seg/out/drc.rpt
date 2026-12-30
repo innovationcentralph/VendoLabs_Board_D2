@@ -1,0 +1,75 @@
+** Drc report for I2C_Display_7Seg.kicad_pcb **
+** Created on 2026-12-24T16:43:12+0800 **
+
+** Found 17 DRC violations **
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(99.9500 mm, 91.4500 mm): Segment on Edge.Cuts
+    @(99.8500 mm, 66.9500 mm): Rectangle of DS1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(101.4500 mm, 59.9500 mm): Segment on Edge.Cuts
+    @(128.6400 mm, 59.9900 mm): Segment of J1 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(101.4500 mm, 59.9500 mm): Segment on Edge.Cuts
+    @(128.6400 mm, 65.9600 mm): Segment of J1 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(101.4500 mm, 59.9500 mm): Segment on Edge.Cuts
+    @(128.6500 mm, 60.0000 mm): Segment of J1 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(101.4500 mm, 59.9500 mm): Segment on Edge.Cuts
+    @(128.6500 mm, 60.7500 mm): Segment of J1 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(101.4500 mm, 59.9500 mm): Segment on Edge.Cuts
+    @(130.4500 mm, 60.0000 mm): Segment of J1 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(101.4500 mm, 59.9500 mm): Segment on Edge.Cuts
+    @(131.9500 mm, 60.0000 mm): Segment of J1 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(101.4500 mm, 59.9500 mm): Segment on Edge.Cuts
+    @(131.9500 mm, 60.7500 mm): Segment of J1 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(101.4500 mm, 59.9500 mm): Segment on Edge.Cuts
+    @(137.9500 mm, 60.0000 mm): Segment of J1 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(101.4500 mm, 59.9500 mm): Segment on Edge.Cuts
+    @(139.4500 mm, 60.0000 mm): Segment of J1 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(101.4500 mm, 59.9500 mm): Segment on Edge.Cuts
+    @(139.4500 mm, 60.7500 mm): Segment of J1 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(101.4500 mm, 59.9500 mm): Segment on Edge.Cuts
+    @(141.2500 mm, 60.0000 mm): Segment of J1 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(101.4500 mm, 59.9500 mm): Segment on Edge.Cuts
+    @(141.2600 mm, 59.9900 mm): Segment of J1 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(101.4500 mm, 59.9500 mm): Segment on Edge.Cuts
+    @(141.5500 mm, 59.7000 mm): Segment of J1 on B.Silkscreen
+[lib_footprint_mismatch]: Footprint 'Fiducial_1mm_Mask2mm' does not match copy in library 'Fiducial'.
+    Local override; warning
+    @(106.2000 mm, 72.4500 mm): Footprint FID1
+[lib_footprint_mismatch]: Footprint 'Fiducial_1mm_Mask2mm' does not match copy in library 'Fiducial'.
+    Local override; warning
+    @(142.9500 mm, 85.9500 mm): Footprint FID2
+[lib_footprint_mismatch]: Footprint 'Fiducial_1mm_Mask2mm' does not match copy in library 'Fiducial'.
+    Local override; warning
+    @(110.9500 mm, 86.7000 mm): Footprint FID3
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

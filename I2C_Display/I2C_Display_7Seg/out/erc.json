@@ -1,0 +1,14 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-24T01:55:24+0800",
+    "kicad_version": "9.0.4",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/c243309c-b3e7-45a0-ac03-4b37d7a3975e",
+            "violations": []
+        }
+    ],
+    "source": "I2C_Display_7Seg.kicad_sch"
+}

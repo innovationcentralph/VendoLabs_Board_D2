@@ -1,0 +1,1972 @@
+{
+ "project": "I2C display main board",
+ "revision": "5",
+ "architecture": "main-board-architecture.json",
+ "board": {
+  "width": 75,
+  "height": 50,
+  "corner_radius": 1.5,
+  "layers": 2,
+  "thickness_mm": 1.6,
+  "edge_clearance_mm": 0.5,
+  "fit_mode": "free",
+  "mechanical_source": null,
+  "datum": "top-left",
+  "outline": null,
+  "cutouts": []
+ },
+ "assembly": {
+  "channel": "own assembly",
+  "smt_sides": "top",
+  "tp_side": "B",
+  "tp_min_pitch_mm": 2.54,
+  "tp_edge_clearance_mm": 3.0
+ },
+ "silkscreen": {
+  "height_mm": 0.8,
+  "width_mm": 0.7,
+  "thickness_mm": 0.15,
+  "hide_mechanical_refs": true,
+  "hide_user_labeled_refs": true,
+  "keep_values_hidden": true,
+  "hide_if_blocked": true
+ },
+ "silk_labels": [
+  {
+   "text": "GND",
+   "side": "F",
+   "x": 7.9,
+   "y": 26.0,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.72
+  },
+  {
+   "text": "GND",
+   "side": "B",
+   "x": 7.9,
+   "y": 26.0,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.72
+  },
+  {
+   "text": "INT",
+   "side": "F",
+   "x": 7.9,
+   "y": 23.5,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.72
+  },
+  {
+   "text": "INT",
+   "side": "B",
+   "x": 7.9,
+   "y": 23.5,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.72
+  },
+  {
+   "text": "SDA",
+   "side": "F",
+   "x": 7.9,
+   "y": 21.0,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.72
+  },
+  {
+   "text": "SDA",
+   "side": "B",
+   "x": 7.9,
+   "y": 21.0,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.72
+  },
+  {
+   "text": "SCL",
+   "side": "F",
+   "x": 7.9,
+   "y": 18.5,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.72
+  },
+  {
+   "text": "SCL",
+   "side": "B",
+   "x": 7.9,
+   "y": 18.5,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.72
+  },
+  {
+   "text": "5V",
+   "side": "F",
+   "x": 7.9,
+   "y": 16.0,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.72
+  },
+  {
+   "text": "5V",
+   "side": "B",
+   "x": 7.9,
+   "y": 16.0,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.72
+  },
+  {
+   "text": "GND",
+   "side": "F",
+   "x": 67.1,
+   "y": 26.0,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.72
+  },
+  {
+   "text": "GND",
+   "side": "B",
+   "x": 67.1,
+   "y": 26.0,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.72
+  },
+  {
+   "text": "INT",
+   "side": "F",
+   "x": 67.1,
+   "y": 23.5,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.72
+  },
+  {
+   "text": "INT",
+   "side": "B",
+   "x": 67.1,
+   "y": 23.5,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.72
+  },
+  {
+   "text": "SDA",
+   "side": "F",
+   "x": 67.1,
+   "y": 21.0,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.72
+  },
+  {
+   "text": "SDA",
+   "side": "B",
+   "x": 67.1,
+   "y": 21.0,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.72
+  },
+  {
+   "text": "SCL",
+   "side": "F",
+   "x": 67.1,
+   "y": 18.5,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.72
+  },
+  {
+   "text": "SCL",
+   "side": "B",
+   "x": 67.1,
+   "y": 18.5,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.72
+  },
+  {
+   "text": "5V",
+   "side": "F",
+   "x": 67.1,
+   "y": 16.0,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.72
+  },
+  {
+   "text": "5V",
+   "side": "B",
+   "x": 67.1,
+   "y": 16.0,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.72
+  },
+  {
+   "text": "I2C",
+   "side": "F",
+   "x": 4.2,
+   "y": 9.3,
+   "rot": 0,
+   "height_mm": 1.1,
+   "width_mm": 0.94
+  },
+  {
+   "text": "IN/OUT",
+   "side": "F",
+   "x": 4.2,
+   "y": 10.9,
+   "rot": 0,
+   "height_mm": 1.0,
+   "width_mm": 0.8
+  },
+  {
+   "text": "I2C",
+   "side": "F",
+   "x": 70.8,
+   "y": 9.3,
+   "rot": 0,
+   "height_mm": 1.1,
+   "width_mm": 0.94
+  },
+  {
+   "text": "IN/OUT",
+   "side": "F",
+   "x": 70.8,
+   "y": 10.9,
+   "rot": 0,
+   "height_mm": 1.0,
+   "width_mm": 0.8
+  },
+  {
+   "text": "+5V",
+   "side": "F",
+   "x": 24.5,
+   "y": 11.9,
+   "rot": 0,
+   "height_mm": 1.0,
+   "width_mm": 0.85
+  },
+  {
+   "text": "GND",
+   "side": "F",
+   "x": 19.5,
+   "y": 11.9,
+   "rot": 0,
+   "height_mm": 1.0,
+   "width_mm": 0.85
+  },
+  {
+   "text": "+5V",
+   "side": "B",
+   "x": 24.5,
+   "y": 8.0,
+   "rot": 0,
+   "height_mm": 1.0,
+   "width_mm": 0.85
+  },
+  {
+   "text": "GND",
+   "side": "B",
+   "x": 19.5,
+   "y": 8.0,
+   "rot": 0,
+   "height_mm": 1.0,
+   "width_mm": 0.85
+  },
+  {
+   "text": "5V",
+   "side": "F",
+   "x": 12.7,
+   "y": 2.7,
+   "rot": 0,
+   "height_mm": 1.8,
+   "width_mm": 1.6
+  },
+  {
+   "text": "ONLY",
+   "side": "F",
+   "x": 12.7,
+   "y": 5.4,
+   "rot": 0,
+   "height_mm": 1.5,
+   "width_mm": 1.3
+  },
+  {
+   "text": "DISPLAY 1",
+   "side": "F",
+   "x": 14.4,
+   "y": 42.15,
+   "rot": 0,
+   "height_mm": 1.1,
+   "width_mm": 1.0
+  },
+  {
+   "text": "5V",
+   "side": "B",
+   "x": 10.65,
+   "y": 44.15,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.75
+  },
+  {
+   "text": "SDA",
+   "side": "B",
+   "x": 13.15,
+   "y": 44.15,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.75
+  },
+  {
+   "text": "GND",
+   "side": "B",
+   "x": 15.65,
+   "y": 44.15,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.75
+  },
+  {
+   "text": "SCL",
+   "side": "B",
+   "x": 18.15,
+   "y": 44.15,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.75
+  },
+  {
+   "text": "DISPLAY 1",
+   "side": "B",
+   "x": 14.4,
+   "y": 42.15,
+   "rot": 0,
+   "height_mm": 1.1,
+   "width_mm": 1.0
+  },
+  {
+   "text": "DISPLAY 2",
+   "side": "F",
+   "x": 29.8,
+   "y": 42.15,
+   "rot": 0,
+   "height_mm": 1.1,
+   "width_mm": 1.0
+  },
+  {
+   "text": "5V",
+   "side": "B",
+   "x": 26.05,
+   "y": 44.15,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.75
+  },
+  {
+   "text": "SDA",
+   "side": "B",
+   "x": 28.55,
+   "y": 44.15,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.75
+  },
+  {
+   "text": "GND",
+   "side": "B",
+   "x": 31.05,
+   "y": 44.15,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.75
+  },
+  {
+   "text": "SCL",
+   "side": "B",
+   "x": 33.55,
+   "y": 44.15,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.75
+  },
+  {
+   "text": "DISPLAY 2",
+   "side": "B",
+   "x": 29.8,
+   "y": 42.15,
+   "rot": 0,
+   "height_mm": 1.1,
+   "width_mm": 1.0
+  },
+  {
+   "text": "DISPLAY 3",
+   "side": "F",
+   "x": 45.2,
+   "y": 42.15,
+   "rot": 0,
+   "height_mm": 1.1,
+   "width_mm": 1.0
+  },
+  {
+   "text": "5V",
+   "side": "B",
+   "x": 41.45,
+   "y": 44.15,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.75
+  },
+  {
+   "text": "SDA",
+   "side": "B",
+   "x": 43.95,
+   "y": 44.15,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.75
+  },
+  {
+   "text": "GND",
+   "side": "B",
+   "x": 46.45,
+   "y": 44.15,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.75
+  },
+  {
+   "text": "SCL",
+   "side": "B",
+   "x": 48.95,
+   "y": 44.15,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.75
+  },
+  {
+   "text": "DISPLAY 3",
+   "side": "B",
+   "x": 45.2,
+   "y": 42.15,
+   "rot": 0,
+   "height_mm": 1.1,
+   "width_mm": 1.0
+  },
+  {
+   "text": "DISPLAY 4",
+   "side": "F",
+   "x": 60.6,
+   "y": 42.15,
+   "rot": 0,
+   "height_mm": 1.1,
+   "width_mm": 1.0
+  },
+  {
+   "text": "5V",
+   "side": "B",
+   "x": 56.85,
+   "y": 44.15,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.75
+  },
+  {
+   "text": "SDA",
+   "side": "B",
+   "x": 59.35,
+   "y": 44.15,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.75
+  },
+  {
+   "text": "GND",
+   "side": "B",
+   "x": 61.85,
+   "y": 44.15,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.75
+  },
+  {
+   "text": "SCL",
+   "side": "B",
+   "x": 64.35,
+   "y": 44.15,
+   "rot": 0,
+   "height_mm": 0.85,
+   "width_mm": 0.75
+  },
+  {
+   "text": "DISPLAY 4",
+   "side": "B",
+   "x": 60.6,
+   "y": 42.15,
+   "rot": 0,
+   "height_mm": 1.1,
+   "width_mm": 1.0
+  },
+  {
+   "text": "ADDRESS",
+   "side": "F",
+   "x": 46.54,
+   "y": 1.5,
+   "rot": 0,
+   "height_mm": 1.1,
+   "width_mm": 1.0
+  },
+  {
+   "text": "A0",
+   "side": "F",
+   "x": 44.0,
+   "y": 9.7,
+   "rot": 0,
+   "height_mm": 1.0,
+   "width_mm": 0.85
+  },
+  {
+   "text": "A1",
+   "side": "F",
+   "x": 46.54,
+   "y": 9.7,
+   "rot": 0,
+   "height_mm": 1.0,
+   "width_mm": 0.85
+  },
+  {
+   "text": "A2",
+   "side": "F",
+   "x": 49.08,
+   "y": 9.7,
+   "rot": 0,
+   "height_mm": 1.0,
+   "width_mm": 0.85
+  },
+  {
+   "text": "I2C DISPLAY MAIN",
+   "side": "F",
+   "x": 20,
+   "y": 30.2,
+   "rot": 0,
+   "height_mm": 1.3,
+   "width_mm": 1.1
+  },
+  {
+   "text": "rev 5   3.3 V logic",
+   "side": "F",
+   "x": 20,
+   "y": 32.6,
+   "rot": 0,
+   "height_mm": 1.0,
+   "width_mm": 0.85
+  },
+  {
+   "text": "SDA",
+   "side": "B",
+   "x": 30.9,
+   "y": 28,
+   "rot": 0,
+   "height_mm": 1.0,
+   "width_mm": 0.85
+  },
+  {
+   "text": "SCL",
+   "side": "B",
+   "x": 30.9,
+   "y": 31,
+   "rot": 0,
+   "height_mm": 1.0,
+   "width_mm": 0.85
+  },
+  {
+   "text": "I2C PULL-UPS",
+   "side": "B",
+   "x": 21.5,
+   "y": 27.4,
+   "rot": 0,
+   "height_mm": 1.2,
+   "width_mm": 1.0
+  },
+  {
+   "text": "bridge both pads",
+   "side": "B",
+   "x": 21.5,
+   "y": 29.4,
+   "rot": 0,
+   "height_mm": 1.0,
+   "width_mm": 0.85
+  },
+  {
+   "text": "on ONE board only",
+   "side": "B",
+   "x": 21.5,
+   "y": 31.2,
+   "rot": 0,
+   "height_mm": 1.0,
+   "width_mm": 0.85
+  },
+  {
+   "text": "5V",
+   "side": "F",
+   "x": 36.800000000000004,
+   "y": 21.6,
+   "rot": 0,
+   "height_mm": 0.9,
+   "width_mm": 0.77
+  },
+  {
+   "text": "3V3",
+   "side": "F",
+   "x": 49.5,
+   "y": 18.4,
+   "rot": 0,
+   "height_mm": 0.9,
+   "width_mm": 0.77
+  },
+  {
+   "text": "M3, washer up to 7 mm",
+   "side": "B",
+   "x": 56,
+   "y": 31,
+   "rot": 0,
+   "height_mm": 1.0,
+   "width_mm": 0.85
+  }
+ ],
+ "mounting_holes": [
+  {
+   "id": "H1",
+   "x": 3.35,
+   "y": 3.35,
+   "drill_mm": 3.2,
+   "keepout_d_mm": 7.2,
+   "plated": false
+  },
+  {
+   "id": "H2",
+   "x": 71.65,
+   "y": 3.35,
+   "drill_mm": 3.2,
+   "keepout_d_mm": 7.2,
+   "plated": false
+  },
+  {
+   "id": "H3",
+   "x": 3.35,
+   "y": 46.65,
+   "drill_mm": 3.2,
+   "keepout_d_mm": 7.2,
+   "plated": false
+  },
+  {
+   "id": "H4",
+   "x": 71.65,
+   "y": 46.65,
+   "drill_mm": 3.2,
+   "keepout_d_mm": 7.2,
+   "plated": false
+  }
+ ],
+ "domains": [
+  {
+   "id": "lv",
+   "label": "SELV 5 V / 3.3 V",
+   "hazard": false
+  }
+ ],
+ "isolation_barriers": [],
+ "zones": [],
+ "keepouts": [],
+ "components": [
+  {
+   "ref": "C1",
+   "value": "10uF 25V",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "domain": "lv",
+   "category": "other",
+   "role": "decoupling",
+   "mount": "smd",
+   "side": "F",
+   "x": 30.5,
+   "y": 21.6,
+   "rot": 270.0,
+   "w": 2.96,
+   "h": 1.46,
+   "pin1": "tl",
+   "target": "Q1",
+   "target_pin": "Q1.2"
+  },
+  {
+   "ref": "C2",
+   "value": "10uF 25V",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "domain": "lv",
+   "category": "other",
+   "role": "decoupling",
+   "mount": "smd",
+   "side": "F",
+   "x": 61.8,
+   "y": 17.0,
+   "rot": 90.0,
+   "w": 2.96,
+   "h": 1.46,
+   "pin1": "tl",
+   "target": "U2",
+   "target_pin": "U2.3"
+  },
+  {
+   "ref": "C3",
+   "value": "10uF 25V",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "domain": "lv",
+   "category": "other",
+   "role": "decoupling",
+   "mount": "smd",
+   "side": "F",
+   "x": 56.2,
+   "y": 17.0,
+   "rot": 90.0,
+   "w": 2.96,
+   "h": 1.46,
+   "pin1": "tl",
+   "target": "U2",
+   "target_pin": "U2.2"
+  },
+  {
+   "ref": "C4",
+   "value": "10uF 25V",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "domain": "lv",
+   "category": "other",
+   "role": "decoupling",
+   "mount": "smd",
+   "side": "F",
+   "x": 11.9,
+   "y": 19.08,
+   "rot": 180,
+   "w": 2.96,
+   "h": 1.46,
+   "pin1": "tl",
+   "target": "U3",
+   "target_pin": "U3.5"
+  },
+  {
+   "ref": "C5",
+   "value": "10uF 25V",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "domain": "lv",
+   "category": "other",
+   "role": "decoupling",
+   "mount": "smd",
+   "side": "F",
+   "x": 63.05,
+   "y": 34.84,
+   "rot": 180,
+   "w": 2.96,
+   "h": 1.46,
+   "pin1": "tl",
+   "target": "U4",
+   "target_pin": "U4.5"
+  },
+  {
+   "ref": "C6",
+   "value": "10uF 25V",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "domain": "lv",
+   "category": "other",
+   "role": "decoupling",
+   "mount": "smd",
+   "side": "F",
+   "x": 41.0,
+   "y": 28.0,
+   "rot": 270.0,
+   "w": 2.96,
+   "h": 1.46,
+   "pin1": "tl",
+   "target": "U1",
+   "target_pin": "U1.24"
+  },
+  {
+   "ref": "C7",
+   "value": "100uF 16V",
+   "footprint": "I2C_Display_Main:CP_Elec_6.3x5.4",
+   "domain": "lv",
+   "category": "other",
+   "role": "passive",
+   "mount": "smd",
+   "side": "F",
+   "x": 21.5,
+   "y": 18.5,
+   "rot": 90.0,
+   "w": 9.6,
+   "h": 7.1,
+   "pin1": "tl",
+   "height_mm": 5.4
+  },
+  {
+   "ref": "C8",
+   "value": "10uF 25V",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "domain": "lv",
+   "category": "other",
+   "role": "decoupling",
+   "mount": "smd",
+   "side": "F",
+   "x": 28.4,
+   "y": 21.6,
+   "rot": 270.0,
+   "w": 2.96,
+   "h": 1.46,
+   "pin1": "tl",
+   "target": "Q1",
+   "target_pin": "Q1.2"
+  },
+  {
+   "ref": "D1",
+   "value": "SMAJ5.0A",
+   "footprint": "I2C_Display_Main:D_SMA",
+   "domain": "lv",
+   "category": "other",
+   "role": "protection",
+   "mount": "smd",
+   "side": "F",
+   "x": 35.5,
+   "y": 17.0,
+   "rot": 0.0,
+   "w": 7.0,
+   "h": 3.5,
+   "pin1": "tl"
+  },
+  {
+   "ref": "D2",
+   "value": "RED +5V_D",
+   "footprint": "LED_SMD:LED_0603_1608Metric",
+   "domain": "lv",
+   "category": "other",
+   "role": "indicator",
+   "mount": "smd",
+   "side": "F",
+   "x": 34.6,
+   "y": 21.6,
+   "rot": 270.0,
+   "w": 2.96,
+   "h": 1.46,
+   "pin1": "tl"
+  },
+  {
+   "ref": "D3",
+   "value": "RED +3V3",
+   "footprint": "LED_SMD:LED_0603_1608Metric",
+   "domain": "lv",
+   "category": "other",
+   "role": "indicator",
+   "mount": "smd",
+   "side": "F",
+   "x": 52.0,
+   "y": 17.0,
+   "rot": 90.0,
+   "w": 2.96,
+   "h": 1.46,
+   "pin1": "tl"
+  },
+  {
+   "ref": "F1",
+   "value": "1.1A hold 8V",
+   "footprint": "I2C_Display_Main:Fuse_1206_3216Metric",
+   "domain": "lv",
+   "category": "other",
+   "role": "protection",
+   "mount": "smd",
+   "side": "F",
+   "x": 29.5,
+   "y": 8.0,
+   "rot": 270.0,
+   "w": 4.56,
+   "h": 2.24,
+   "pin1": "tl"
+  },
+  {
+   "ref": "J1",
+   "value": "PORT A  (as J10)",
+   "footprint": "I2C_Display_Main:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical",
+   "domain": "lv",
+   "category": "other",
+   "role": "edge_connector",
+   "mount": "tht",
+   "side": "F",
+   "x": 3.125,
+   "y": 21.0,
+   "rot": 90.0,
+   "w": 15.9,
+   "h": 6.75,
+   "pin1": "tl",
+   "fp_offset": [
+    5.0,
+    0.525
+   ],
+   "height_mm": 7,
+   "locked": true,
+   "user_label": null
+  },
+  {
+   "ref": "J2",
+   "value": "PORT B  (as J10)",
+   "footprint": "I2C_Display_Main:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical",
+   "domain": "lv",
+   "category": "other",
+   "role": "edge_connector",
+   "mount": "tht",
+   "side": "F",
+   "x": 71.875,
+   "y": 21.0,
+   "rot": 90.0,
+   "w": 15.9,
+   "h": 6.75,
+   "pin1": "tl",
+   "fp_offset": [
+    5.0,
+    0.525
+   ],
+   "height_mm": 7,
+   "locked": true,
+   "user_label": null
+  },
+  {
+   "ref": "J3",
+   "value": "5V ONLY",
+   "footprint": "I2C_Display_Main:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal",
+   "domain": "lv",
+   "category": "other",
+   "role": "edge_connector",
+   "mount": "tht",
+   "side": "F",
+   "x": 22.0,
+   "y": 5.305,
+   "rot": 180.0,
+   "w": 11.0,
+   "h": 10.81,
+   "pin1": "tl",
+   "fp_offset": [
+    2.5,
+    -0.305
+   ],
+   "height_mm": 14,
+   "locked": true,
+   "user_label": null
+  },
+  {
+   "ref": "J4",
+   "value": "ADDRESS A0 A1 A2",
+   "footprint": "I2C_Display_Main:PinHeader_2x03_P2.54mm_Vertical",
+   "domain": "lv",
+   "category": "other",
+   "role": "connector",
+   "mount": "tht",
+   "side": "F",
+   "x": 46.525,
+   "y": 5.725,
+   "rot": 90.0,
+   "w": 6.15,
+   "h": 8.65,
+   "pin1": "tl",
+   "fp_offset": [
+    1.275,
+    2.525
+   ],
+   "height_mm": 8.5,
+   "user_label": null
+  },
+  {
+   "ref": "JP1",
+   "value": "PULL-UP",
+   "footprint": "I2C_Display_Main:SolderJumper-2_P1.3mm_Open_TrianglePad1.0x1.5mm",
+   "domain": "lv",
+   "category": "other",
+   "role": "passive",
+   "mount": "pad",
+   "side": "B",
+   "x": 34.5,
+   "y": 28.0,
+   "rot": 180.0,
+   "w": 3.3,
+   "h": 2.5,
+   "pin1": "tl"
+  },
+  {
+   "ref": "JP2",
+   "value": "PULL-UP",
+   "footprint": "I2C_Display_Main:SolderJumper-2_P1.3mm_Open_TrianglePad1.0x1.5mm",
+   "domain": "lv",
+   "category": "other",
+   "role": "passive",
+   "mount": "pad",
+   "side": "B",
+   "x": 34.5,
+   "y": 31.0,
+   "rot": 180.0,
+   "w": 3.3,
+   "h": 2.5,
+   "pin1": "tl"
+  },
+  {
+   "ref": "JP4",
+   "value": "INT-RESET",
+   "footprint": "I2C_Display_Main:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm",
+   "domain": "lv",
+   "category": "other",
+   "role": "passive",
+   "mount": "smd",
+   "side": "F",
+   "x": 41.0,
+   "y": 33.5,
+   "rot": 90.0,
+   "w": 3.3,
+   "h": 2.5,
+   "pin1": "tl"
+  },
+  {
+   "ref": "P1",
+   "value": "DISPLAY 1",
+   "footprint": "I2C_Display_Main:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+   "domain": "lv",
+   "category": "other",
+   "role": "edge_connector",
+   "mount": "tht",
+   "side": "F",
+   "x": 14.4,
+   "y": 46.875,
+   "rot": 0.0,
+   "w": 13.4,
+   "h": 6.75,
+   "pin1": "tl",
+   "fp_offset": [
+    3.75,
+    0.525
+   ],
+   "height_mm": 7,
+   "locked": true,
+   "user_label": null
+  },
+  {
+   "ref": "P2",
+   "value": "DISPLAY 2",
+   "footprint": "I2C_Display_Main:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+   "domain": "lv",
+   "category": "other",
+   "role": "edge_connector",
+   "mount": "tht",
+   "side": "F",
+   "x": 29.8,
+   "y": 46.875,
+   "rot": 0.0,
+   "w": 13.4,
+   "h": 6.75,
+   "pin1": "tl",
+   "fp_offset": [
+    3.75,
+    0.525
+   ],
+   "height_mm": 7,
+   "locked": true,
+   "user_label": null
+  },
+  {
+   "ref": "P3",
+   "value": "DISPLAY 3",
+   "footprint": "I2C_Display_Main:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+   "domain": "lv",
+   "category": "other",
+   "role": "edge_connector",
+   "mount": "tht",
+   "side": "F",
+   "x": 45.2,
+   "y": 46.875,
+   "rot": 0.0,
+   "w": 13.4,
+   "h": 6.75,
+   "pin1": "tl",
+   "fp_offset": [
+    3.75,
+    0.525
+   ],
+   "height_mm": 7,
+   "locked": true,
+   "user_label": null
+  },
+  {
+   "ref": "P4",
+   "value": "DISPLAY 4",
+   "footprint": "I2C_Display_Main:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+   "domain": "lv",
+   "category": "other",
+   "role": "edge_connector",
+   "mount": "tht",
+   "side": "F",
+   "x": 60.6,
+   "y": 46.875,
+   "rot": 0.0,
+   "w": 13.4,
+   "h": 6.75,
+   "pin1": "tl",
+   "fp_offset": [
+    3.75,
+    0.525
+   ],
+   "height_mm": 7,
+   "locked": true,
+   "user_label": null
+  },
+  {
+   "ref": "Q1",
+   "value": "AO3401A",
+   "footprint": "I2C_Display_Main:SOT-23",
+   "domain": "lv",
+   "category": "other",
+   "role": "protection",
+   "mount": "smd",
+   "side": "F",
+   "x": 29.5,
+   "y": 16.5,
+   "rot": 90.0,
+   "w": 3.84,
+   "h": 3.4,
+   "pin1": "tl"
+  },
+  {
+   "ref": "R1",
+   "value": "4.7k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "domain": "lv",
+   "category": "other",
+   "role": "passive",
+   "mount": "smd",
+   "side": "F",
+   "x": 26.5,
+   "y": 16.5,
+   "rot": 90.0,
+   "w": 2.96,
+   "h": 1.46,
+   "pin1": "tl"
+  },
+  {
+   "ref": "R2",
+   "value": "4.7k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "domain": "lv",
+   "category": "other",
+   "role": "passive",
+   "mount": "smd",
+   "side": "F",
+   "x": 32.6,
+   "y": 21.6,
+   "rot": 270.0,
+   "w": 2.96,
+   "h": 1.46,
+   "pin1": "tl"
+  },
+  {
+   "ref": "R3",
+   "value": "4.7k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "domain": "lv",
+   "category": "other",
+   "role": "passive",
+   "mount": "smd",
+   "side": "F",
+   "x": 54.0,
+   "y": 17.0,
+   "rot": 90.0,
+   "w": 2.96,
+   "h": 1.46,
+   "pin1": "tl"
+  },
+  {
+   "ref": "R4",
+   "value": "4.7k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "domain": "lv",
+   "category": "other",
+   "role": "passive",
+   "mount": "smd",
+   "side": "F",
+   "x": 44.0,
+   "y": 13.6,
+   "rot": 90.0,
+   "w": 2.96,
+   "h": 1.46,
+   "pin1": "tl"
+  },
+  {
+   "ref": "R5",
+   "value": "4.7k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "domain": "lv",
+   "category": "other",
+   "role": "passive",
+   "mount": "smd",
+   "side": "F",
+   "x": 46.54,
+   "y": 13.6,
+   "rot": 90.0,
+   "w": 2.96,
+   "h": 1.46,
+   "pin1": "tl"
+  },
+  {
+   "ref": "R6",
+   "value": "4.7k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "domain": "lv",
+   "category": "other",
+   "role": "passive",
+   "mount": "smd",
+   "side": "F",
+   "x": 49.08,
+   "y": 13.6,
+   "rot": 90.0,
+   "w": 2.96,
+   "h": 1.46,
+   "pin1": "tl"
+  },
+  {
+   "ref": "R7",
+   "value": "4.7k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "domain": "lv",
+   "category": "other",
+   "role": "passive",
+   "mount": "smd",
+   "side": "F",
+   "x": 36.5,
+   "y": 28.0,
+   "rot": 270.0,
+   "w": 2.96,
+   "h": 1.46,
+   "pin1": "tl"
+  },
+  {
+   "ref": "R8",
+   "value": "4.7k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "domain": "lv",
+   "category": "other",
+   "role": "passive",
+   "mount": "smd",
+   "side": "F",
+   "x": 34.4,
+   "y": 28.0,
+   "rot": 270.0,
+   "w": 2.96,
+   "h": 1.46,
+   "pin1": "tl"
+  },
+  {
+   "ref": "R9",
+   "value": "4.7k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "domain": "lv",
+   "category": "other",
+   "role": "passive",
+   "mount": "smd",
+   "side": "F",
+   "x": 38.6,
+   "y": 28.0,
+   "rot": 270.0,
+   "w": 2.96,
+   "h": 1.46,
+   "pin1": "tl"
+  },
+  {
+   "ref": "R10",
+   "value": "4.7k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "domain": "lv",
+   "category": "other",
+   "role": "passive",
+   "mount": "smd",
+   "side": "F",
+   "x": 18.15,
+   "y": 39.4,
+   "rot": 90.0,
+   "w": 2.96,
+   "h": 1.46,
+   "pin1": "tl"
+  },
+  {
+   "ref": "R11",
+   "value": "4.7k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "domain": "lv",
+   "category": "other",
+   "role": "passive",
+   "mount": "smd",
+   "side": "F",
+   "x": 13.15,
+   "y": 39.4,
+   "rot": 90.0,
+   "w": 2.96,
+   "h": 1.46,
+   "pin1": "tl"
+  },
+  {
+   "ref": "R12",
+   "value": "4.7k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "domain": "lv",
+   "category": "other",
+   "role": "passive",
+   "mount": "smd",
+   "side": "F",
+   "x": 33.55,
+   "y": 39.4,
+   "rot": 90.0,
+   "w": 2.96,
+   "h": 1.46,
+   "pin1": "tl"
+  },
+  {
+   "ref": "R13",
+   "value": "4.7k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "domain": "lv",
+   "category": "other",
+   "role": "passive",
+   "mount": "smd",
+   "side": "F",
+   "x": 28.55,
+   "y": 39.4,
+   "rot": 90.0,
+   "w": 2.96,
+   "h": 1.46,
+   "pin1": "tl"
+  },
+  {
+   "ref": "R14",
+   "value": "4.7k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "domain": "lv",
+   "category": "other",
+   "role": "passive",
+   "mount": "smd",
+   "side": "F",
+   "x": 48.95,
+   "y": 39.4,
+   "rot": 90.0,
+   "w": 2.96,
+   "h": 1.46,
+   "pin1": "tl"
+  },
+  {
+   "ref": "R15",
+   "value": "4.7k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "domain": "lv",
+   "category": "other",
+   "role": "passive",
+   "mount": "smd",
+   "side": "F",
+   "x": 43.95,
+   "y": 39.4,
+   "rot": 90.0,
+   "w": 2.96,
+   "h": 1.46,
+   "pin1": "tl"
+  },
+  {
+   "ref": "R16",
+   "value": "4.7k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "domain": "lv",
+   "category": "other",
+   "role": "passive",
+   "mount": "smd",
+   "side": "F",
+   "x": 64.35,
+   "y": 39.4,
+   "rot": 90.0,
+   "w": 2.96,
+   "h": 1.46,
+   "pin1": "tl"
+  },
+  {
+   "ref": "R17",
+   "value": "4.7k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "domain": "lv",
+   "category": "other",
+   "role": "passive",
+   "mount": "smd",
+   "side": "F",
+   "x": 59.35,
+   "y": 39.4,
+   "rot": 90.0,
+   "w": 2.96,
+   "h": 1.46,
+   "pin1": "tl"
+  },
+  {
+   "ref": "TP1",
+   "value": "+5V_IN",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "domain": "lv",
+   "category": "other",
+   "role": "testpoint",
+   "mount": "pad",
+   "side": "B",
+   "x": 31.0,
+   "y": 6.5,
+   "rot": 0.0,
+   "w": 2.5,
+   "h": 2.5,
+   "pin1": "tl"
+  },
+  {
+   "ref": "TP2",
+   "value": "+5V_D",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "domain": "lv",
+   "category": "other",
+   "role": "testpoint",
+   "mount": "pad",
+   "side": "B",
+   "x": 56.5,
+   "y": 39.0,
+   "rot": 0.0,
+   "w": 2.5,
+   "h": 2.5,
+   "pin1": "tl"
+  },
+  {
+   "ref": "TP3",
+   "value": "GND",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "domain": "lv",
+   "category": "other",
+   "role": "testpoint",
+   "mount": "pad",
+   "side": "B",
+   "x": 56.0,
+   "y": 25.0,
+   "rot": 0.0,
+   "w": 2.5,
+   "h": 2.5,
+   "pin1": "tl"
+  },
+  {
+   "ref": "TP4",
+   "value": "+5V_L",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "domain": "lv",
+   "category": "other",
+   "role": "testpoint",
+   "mount": "pad",
+   "side": "B",
+   "x": 59.0,
+   "y": 21.0,
+   "rot": 0.0,
+   "w": 2.5,
+   "h": 2.5,
+   "pin1": "tl"
+  },
+  {
+   "ref": "TP5",
+   "value": "+3V3",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "domain": "lv",
+   "category": "other",
+   "role": "testpoint",
+   "mount": "pad",
+   "side": "B",
+   "x": 42.0,
+   "y": 19.5,
+   "rot": 0.0,
+   "w": 2.5,
+   "h": 2.5,
+   "pin1": "tl"
+  },
+  {
+   "ref": "TP6",
+   "value": "I2C_SDA",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "domain": "lv",
+   "category": "other",
+   "role": "testpoint",
+   "mount": "pad",
+   "side": "B",
+   "x": 61.0,
+   "y": 30.5,
+   "rot": 0.0,
+   "w": 2.5,
+   "h": 2.5,
+   "pin1": "tl"
+  },
+  {
+   "ref": "TP7",
+   "value": "I2C_SCL",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "domain": "lv",
+   "category": "other",
+   "role": "testpoint",
+   "mount": "pad",
+   "side": "B",
+   "x": 29.5,
+   "y": 35.3,
+   "rot": 0.0,
+   "w": 2.5,
+   "h": 2.5,
+   "pin1": "tl"
+  },
+  {
+   "ref": "TP8",
+   "value": "I2C_INT",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "domain": "lv",
+   "category": "other",
+   "role": "testpoint",
+   "mount": "pad",
+   "side": "B",
+   "x": 33.5,
+   "y": 35.3,
+   "rot": 0.0,
+   "w": 2.5,
+   "h": 2.5,
+   "pin1": "tl"
+  },
+  {
+   "ref": "TP9",
+   "value": "+5V_F",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "domain": "lv",
+   "category": "other",
+   "role": "testpoint",
+   "mount": "pad",
+   "side": "B",
+   "x": 29.5,
+   "y": 14.5,
+   "rot": 0.0,
+   "w": 2.5,
+   "h": 2.5,
+   "pin1": "tl"
+  },
+  {
+   "ref": "U1",
+   "value": "TCA9548APWR",
+   "footprint": "I2C_Display_Main:TSSOP-24_4.4x7.8mm_P0.65mm",
+   "domain": "lv",
+   "category": "other",
+   "role": "ic",
+   "mount": "smd",
+   "side": "F",
+   "x": 46.5,
+   "y": 32.5,
+   "rot": 90.0,
+   "w": 7.7,
+   "h": 8.3,
+   "pin1": "tl"
+  },
+  {
+   "ref": "U2",
+   "value": "XC6206P332MR-G",
+   "footprint": "I2C_Display_Main:SOT-23-3",
+   "domain": "lv",
+   "category": "other",
+   "role": "ldo",
+   "mount": "smd",
+   "side": "F",
+   "x": 59.0,
+   "y": 17.0,
+   "rot": 0.0,
+   "w": 4.1,
+   "h": 3.4,
+   "pin1": "tl"
+  },
+  {
+   "ref": "U3",
+   "value": "SRV05-4",
+   "footprint": "I2C_Display_Main:SOT-23-6",
+   "domain": "lv",
+   "category": "other",
+   "role": "protection",
+   "mount": "smd",
+   "side": "F",
+   "x": 12.0,
+   "y": 22.5,
+   "rot": 90.0,
+   "w": 4.1,
+   "h": 3.4,
+   "pin1": "tl"
+  },
+  {
+   "ref": "U4",
+   "value": "SRV05-4",
+   "footprint": "I2C_Display_Main:SOT-23-6",
+   "domain": "lv",
+   "category": "other",
+   "role": "protection",
+   "mount": "smd",
+   "side": "F",
+   "x": 63.0,
+   "y": 31.5,
+   "rot": 270.0,
+   "w": 4.1,
+   "h": 3.4,
+   "pin1": "tl"
+  },
+  {
+   "ref": "FID1",
+   "value": "Fiducial",
+   "footprint": "Fiducial:Fiducial_1mm_Mask2mm",
+   "domain": "lv",
+   "category": "other",
+   "role": "fiducial",
+   "mount": "smd",
+   "side": "F",
+   "x": 9.0,
+   "y": 7.0,
+   "rot": 0.0,
+   "w": 2.5,
+   "h": 2.5,
+   "pin1": "tl"
+  },
+  {
+   "ref": "FID2",
+   "value": "Fiducial",
+   "footprint": "Fiducial:Fiducial_1mm_Mask2mm",
+   "domain": "lv",
+   "category": "other",
+   "role": "fiducial",
+   "mount": "smd",
+   "side": "F",
+   "x": 69.0,
+   "y": 33.0,
+   "rot": 0.0,
+   "w": 2.5,
+   "h": 2.5,
+   "pin1": "tl"
+  },
+  {
+   "ref": "FID3",
+   "value": "Fiducial",
+   "footprint": "Fiducial:Fiducial_1mm_Mask2mm",
+   "domain": "lv",
+   "category": "other",
+   "role": "fiducial",
+   "mount": "smd",
+   "side": "F",
+   "x": 5.0,
+   "y": 38.0,
+   "rot": 0.0,
+   "w": 2.5,
+   "h": 2.5,
+   "pin1": "tl"
+  }
+ ],
+ "protection_chains": [
+  {
+   "name": "Display 5 V entry",
+   "connector": "J3",
+   "protection": [
+    "F1",
+    "Q1",
+    "D1"
+   ],
+   "protected": "P1",
+   "max_entry_mm": 20
+  },
+  {
+   "name": "I2C port A",
+   "connector": "J1",
+   "protection": [
+    "U3"
+   ],
+   "protected": "U1",
+   "max_entry_mm": 12
+  },
+  {
+   "name": "I2C port B",
+   "connector": "J2",
+   "protection": [
+    "U4"
+   ],
+   "protected": "U1",
+   "max_entry_mm": 12
+  }
+ ],
+ "nets": [
+  {
+   "name": "+3V3",
+   "kind": "power",
+   "pins": [
+    "C3",
+    "C6",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "TP5",
+    "U1",
+    "U2"
+   ]
+  },
+  {
+   "name": "+5V_D",
+   "kind": "power",
+   "pins": [
+    "C1",
+    "C7",
+    "C8",
+    "D1",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "Q1",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R2",
+    "TP2"
+   ]
+  },
+  {
+   "name": "+5V_L",
+   "kind": "power",
+   "pins": [
+    "C2",
+    "C4",
+    "C5",
+    "J1",
+    "J2",
+    "TP4",
+    "U2",
+    "U3",
+    "U4"
+   ]
+  },
+  {
+   "name": "/+5V_F",
+   "kind": "power",
+   "pins": [
+    "F1",
+    "Q1",
+    "TP9"
+   ]
+  },
+  {
+   "name": "/+5V_IN",
+   "kind": "power",
+   "pins": [
+    "F1",
+    "J3",
+    "TP1"
+   ]
+  },
+  {
+   "name": "/LED_3V3_A",
+   "kind": "signal",
+   "pins": [
+    "D3",
+    "R3"
+   ]
+  },
+  {
+   "name": "/LED_5V_A",
+   "kind": "signal",
+   "pins": [
+    "D2",
+    "R2"
+   ]
+  },
+  {
+   "name": "/PU_SCL",
+   "kind": "signal",
+   "pins": [
+    "JP2",
+    "R8"
+   ]
+  },
+  {
+   "name": "/PU_SDA",
+   "kind": "signal",
+   "pins": [
+    "JP1",
+    "R7"
+   ]
+  },
+  {
+   "name": "/Q1_GATE",
+   "kind": "signal",
+   "pins": [
+    "Q1",
+    "R1"
+   ]
+  },
+  {
+   "name": "ADDR_A0",
+   "kind": "signal",
+   "pins": [
+    "J4",
+    "R4",
+    "U1"
+   ]
+  },
+  {
+   "name": "ADDR_A1",
+   "kind": "signal",
+   "pins": [
+    "J4",
+    "R5",
+    "U1"
+   ]
+  },
+  {
+   "name": "ADDR_A2",
+   "kind": "signal",
+   "pins": [
+    "J4",
+    "R6",
+    "U1"
+   ]
+  },
+  {
+   "name": "CH0_SCL",
+   "kind": "signal",
+   "pins": [
+    "P1",
+    "R10",
+    "U1"
+   ]
+  },
+  {
+   "name": "CH0_SDA",
+   "kind": "signal",
+   "pins": [
+    "P1",
+    "R11",
+    "U1"
+   ]
+  },
+  {
+   "name": "CH1_SCL",
+   "kind": "signal",
+   "pins": [
+    "P2",
+    "R12",
+    "U1"
+   ]
+  },
+  {
+   "name": "CH1_SDA",
+   "kind": "signal",
+   "pins": [
+    "P2",
+    "R13",
+    "U1"
+   ]
+  },
+  {
+   "name": "CH2_SCL",
+   "kind": "signal",
+   "pins": [
+    "P3",
+    "R14",
+    "U1"
+   ]
+  },
+  {
+   "name": "CH2_SDA",
+   "kind": "signal",
+   "pins": [
+    "P3",
+    "R15",
+    "U1"
+   ]
+  },
+  {
+   "name": "CH3_SCL",
+   "kind": "signal",
+   "pins": [
+    "P4",
+    "R16",
+    "U1"
+   ]
+  },
+  {
+   "name": "CH3_SDA",
+   "kind": "signal",
+   "pins": [
+    "P4",
+    "R17",
+    "U1"
+   ]
+  },
+  {
+   "name": "I2C_INT",
+   "kind": "signal",
+   "pins": [
+    "J1",
+    "J2",
+    "JP4",
+    "TP8",
+    "U3",
+    "U4"
+   ]
+  },
+  {
+   "name": "I2C_SCL",
+   "kind": "signal",
+   "pins": [
+    "J1",
+    "J2",
+    "JP2",
+    "TP7",
+    "U1",
+    "U3",
+    "U4"
+   ]
+  },
+  {
+   "name": "I2C_SDA",
+   "kind": "signal",
+   "pins": [
+    "J1",
+    "J2",
+    "JP1",
+    "TP6",
+    "U1",
+    "U3",
+    "U4"
+   ]
+  },
+  {
+   "name": "MUX_RST_N",
+   "kind": "signal",
+   "pins": [
+    "JP4",
+    "R9",
+    "U1"
+   ]
+  }
+ ],
+ "waivers": []
+}

@@ -1,0 +1,898 @@
+{
+ "project": "I2C 16-Digit Display System: main board",
+ "revision": "I",
+ "summary": "One main board with two chainable I2C ports, plus four identical display boards on 4-wire ribbons. The displays run from their own 5 V supply on a screw terminal; the MCU's 5 V powers only the logic. Each display board lights 4 digits, 4 decimal points and a colon. No firmware on any board.",
+ "assumptions": [
+  "Four display boards per main board, 4 digits each",
+  "Ribbon 20 to 50 cm, 26 AWG or thicker; I2C cable up to 30 cm, 22 AWG; all inside one enclosure",
+  "Indoor use, 40 °C ambient + 10 °C inside the box",
+  "LED Vf 1.7 to 2.6 V (datasheet: 2.0 typ, 2.6 max at 20 mA); driver ROW output 50 to 100 Ω, COM 1.2 to 1.9 Ω, taken from datasheet I-V points",
+  "Driver duty is 1/9. Average with everything lit: 264 mA per main board. Typical text: about 115 mA",
+  "The four drivers scan independently, so their 1 ms peaks can line up: 548 mA",
+  "Display supply: 4.75 to 5.25 V at J3, 1 A or more per main board. Wire it with 22 AWG up to 1 m, or 18 AWG up to 2.5 m",
+  "The two 5 V supplies are never joined on the board; their grounds are",
+  "Address header J4: pins 1, 3, 5 = A0, A1, A2; pins 2, 4, 6 = GND. A fitted jumper pulls its pin low",
+  "Board number minus 1 = sum of the fitted jumpers (A0 = 1, A1 = 2, A2 = 4); address = 0x78 minus board number. Boards ship with no jumper fitted (board 1, 0x77)",
+  "Two jumper caps per board cover all 7 addresses. All three fitted gives 0x70, which the display drivers use",
+  "4 or more main boards also need 4.7 kΩ pull-ups on the MCU board",
+  "If the display supply is off, opening a channel can hold the bus low. Firmware pulses INT, then retries",
+  "Firmware sets the drivers up again after any display power loss, for example by refreshing the settings every few seconds",
+  "The colon is one light (both dots together) on display pins 7 and 8",
+  "Close one pull-up pair in the whole chain: JP11/JP12 on the MCU board, or JP1/JP2 on one main board",
+  "Ports A and B are identical, in J10 order, so either can be in or out. Use straight cables only (pin 1 to pin 1). On the MCU board use J10: J11 is mirrored and a straight cable from it swaps +5V and GND",
+  "Firmware, per display: open its channel at the board address (0x77 for board 1), then use a standard HT16K33 library at 0x70; close all channels when done",
+  "LDO thermal resistance 400 °C/W, inferred from its 250 mW rating"
+ ],
+ "open_questions": [
+  {
+   "q": "Is the display you buy the 14-pin KW4-56NCLB-P, or an exact match?",
+   "guess": "Yes. The -NALB- version is common anode and won't work"
+  },
+  {
+   "q": "Which 5 V supply will feed the displays?",
+   "guess": "A 5 V, 2 A adapter or module per main board"
+  },
+  {
+   "q": "How many main boards will you chain?",
+   "guess": "1 to 3; 7 at most"
+  },
+  {
+   "q": "Is it viewed in bright light or sunlight?",
+   "guess": "No, indoor only"
+  },
+  {
+   "q": "Is anything else on the bus at 0x70 to 0x77?",
+   "guess": "No"
+  }
+ ],
+ "risks": [
+  "A 12 V supply on J3 will probably destroy the display drivers. Accepted: the terminal is marked 5 V ONLY and a wrong supply is the installer's responsibility.",
+  "The common 12-pin displays look the same but cannot light the colon and all decimal points separately. Check that samples have 14 pins before ordering 400.",
+  "HT16K33A comes from one maker (Holtek), and its 28-pin version is already out of stock. Buy all 440 together.",
+  "Two devices share 0x70 only while a channel is open. Firmware must close every channel before opening one on another main board."
+ ],
+ "decisions": [
+  {
+   "decision": "One resistor value and one ceramic value",
+   "why": "4.7 kΩ and 10 µF 0603 do every job except the segment resistors. SMD part types drop from 21 to 12 across both boards, so few feeders are needed",
+   "alternatives": "Textbook values: 9 more reels for no functional gain"
+  },
+  {
+   "decision": "Separate 5 V supply for the displays",
+   "why": "The MCU board now supplies under 5 mA per main board instead of 550 mA peaks, and chaining no longer drops the display voltage",
+   "alternatives": "One supply from the MCU board: cheaper, but 800 mA per board and 3 boards at most"
+  },
+  {
+   "decision": "P-FET for reverse polarity, not a diode",
+   "why": "Drops 0.05 V. A Schottky diode drops about 0.4 V, which would leave the drivers under their 4.5 V minimum",
+   "alternatives": "Schottky diode: a few cents less, but fails at 4.75 V in"
+  },
+  {
+   "decision": "Driver, resistors and capacitors go on the display board",
+   "why": "Only 4 wires cross the ribbon: 5 V, GND, SDA, SCL. The LED scan currents stay on the display board",
+   "alternatives": "Driver on the main board needs 13 wires per ribbon carrying switched LED current"
+  },
+  {
+   "decision": "HT16K33A-20SOP instead of TM1650",
+   "why": "You asked for a colon plus 4 decimal points: 33 lights or more. TM1650 stops at 32. This chip drives 64, is true I2C and has ready libraries",
+   "alternatives": "TM1650 + I/O expander: about USD 0.20 more per display board"
+  },
+  {
+   "decision": "I2C switch stays on the main board",
+   "why": "Every display board is identical, with no address to set; the port decides its position",
+   "alternatives": "24-pin HT16K33A has address pins, but LCSC shows 2 in stock"
+  },
+  {
+   "decision": "One jumper for each address pin (2x3 header)",
+   "why": "Up to 7 boards with no soldering. With no jumper fitted the address is still valid, so a forgotten jumper does no harm",
+   "alternatives": "3-pin header and one jumper: 3 boards only, about USD 0.01 less"
+  },
+  {
+   "decision": "Bus pull-ups behind solder jumpers, one board only",
+   "why": "4.7 kΩ on every board would overload the bus from the third board on. One fitted pair keeps the load the same at any chain length",
+   "alternatives": "10 kΩ on every board: no setting, but too strong beyond 4 boards"
+  },
+  {
+   "decision": "One resettable fuse on the display input",
+   "why": "A pinched ribbon or shorted board trips it instead of overheating the wiring",
+   "alternatives": "One fuse per port: isolates faults better, about USD 0.15 more"
+  }
+ ],
+ "build": {
+  "boards": 100,
+  "channel": "Own assembly",
+  "stage": "production"
+ },
+ "sourcing": [
+  {
+   "part": "HT16K33A-20SOP",
+   "lcsc": "C5444733",
+   "status": "OK",
+   "cover": 15,
+   "tier": 1,
+   "checked": "2026-12-23",
+   "note": "6,174 in stock, USD 0.351 at 114+. 4 per set. Single source"
+  },
+  {
+   "part": "TCA9548APWR (TI)",
+   "lcsc": "C130026",
+   "status": "OK",
+   "cover": 247,
+   "tier": 1,
+   "checked": "2026-10-30",
+   "note": "24,752 on a saved page, USD 0.52 at 100+"
+  },
+  {
+   "part": "1206L110THYR (Littelfuse)",
+   "lcsc": "C126818",
+   "status": "OK",
+   "cover": 209,
+   "tier": 1,
+   "checked": "2026-12-23",
+   "note": "20,910, saved page"
+  },
+  {
+   "part": "AO3401A (AOS)",
+   "lcsc": "C15127",
+   "status": "OK",
+   "cover": 2812,
+   "tier": 1,
+   "checked": "2026-12-23",
+   "note": "281,220 or more on saved pages, about USD 0.06-0.08"
+  },
+  {
+   "part": "SMAJ5.0A (Littelfuse)",
+   "lcsc": "C83329",
+   "status": "OK",
+   "cover": 336,
+   "tier": 1,
+   "checked": "2026-12-23",
+   "note": "33,660, saved page, from USD 0.055"
+  },
+  {
+   "part": "RVT1C101M0605 100 µF 16 V (ROQANG)",
+   "lcsc": "C72475",
+   "status": "OK",
+   "cover": 1540,
+   "tier": 3,
+   "checked": "2026-12-23",
+   "note": "154,040 or more on saved pages, USD 0.03"
+  },
+  {
+   "part": "KF301-5.0-2P screw terminal",
+   "lcsc": "C474881",
+   "status": "OK",
+   "cover": 770,
+   "tier": 3,
+   "checked": "2026-12-23",
+   "note": "77,025, saved page, USD 0.06-0.10; 14-22 AWG"
+  },
+  {
+   "part": "XC6206P332MR-G",
+   "lcsc": "C5446",
+   "status": "OK",
+   "cover": 7052,
+   "tier": 1,
+   "checked": "2026-12-19",
+   "note": "Torex"
+  },
+  {
+   "part": "B4B-XH-A(LF)(SN)",
+   "lcsc": "C144395",
+   "status": "OK",
+   "cover": 102,
+   "tier": 1,
+   "checked": "2026-12-23",
+   "note": "82,000 or more on saved pages; 8 per set"
+  },
+  {
+   "part": "B5B-XH-A(LF)(SN)",
+   "lcsc": "C157991",
+   "status": "OK",
+   "cover": 172,
+   "tier": 1,
+   "checked": "2026-12-23",
+   "note": "2 per set; saved page"
+  },
+  {
+   "part": "SRV05-4 (MSKSEMI)",
+   "lcsc": "C2836319",
+   "status": "OK",
+   "cover": 2236,
+   "tier": 3,
+   "checked": "2026-12-23",
+   "note": "447,360 in stock; 2 per set"
+  },
+  {
+   "part": "2x3 2.54 mm header (BOOMELE)",
+   "lcsc": "C65114",
+   "status": "OK",
+   "cover": 753,
+   "tier": 3,
+   "checked": "2026-12-22",
+   "note": "75,330, saved page, USD 0.036 at 100+"
+  },
+  {
+   "part": "KW4-56NCLB-P display (LuckyLight)",
+   "lcsc": "",
+   "status": "unknown",
+   "cover": null,
+   "tier": null,
+   "checked": "2026-12-23",
+   "note": "Not found on LCSC; Adafruit 865 is this part at USD 3.16 (100+), too dear. Get a factory quote"
+  },
+  {
+   "part": "4.7 kΩ 0603",
+   "lcsc": "C23162",
+   "status": "OK",
+   "cover": 5600,
+   "tier": 2,
+   "checked": "2026-12-21",
+   "note": "10.6 M in stock"
+  },
+  {
+   "part": "10 µF 25 V 0603 (Samsung)",
+   "lcsc": "C96446",
+   "status": "OK",
+   "cover": 74,
+   "tier": 1,
+   "checked": "2026-12-21",
+   "note": "122,880 in stock"
+  },
+  {
+   "part": "150 Ω × 4 array 0603",
+   "lcsc": "C11996",
+   "status": "OK",
+   "cover": 26,
+   "tier": 2,
+   "checked": "2026-12-23",
+   "note": "23,600 in stock"
+  }
+ ],
+ "environment": {
+  "ambient_max_C": 40,
+  "ambient_min_C": 0,
+  "enclosure_rise_C": 10
+ },
+ "domains": [
+  {
+   "id": "main",
+   "label": "Main board"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "j3",
+   "name": "Display power in (J3)",
+   "category": "field",
+   "zone": "edge_in",
+   "col": 1,
+   "row": 0,
+   "part": "KF301-5.0-2P screw terminal",
+   "specs": [
+    "1 +5V, 2 GND, marked 5 V ONLY",
+    "GND joins the I2C GND here"
+   ],
+   "domain": "main"
+  },
+  {
+   "id": "qrev",
+   "name": "Reverse polarity FET (Q1)",
+   "category": "power",
+   "zone": "protection",
+   "col": 3,
+   "row": 0,
+   "part": "AO3401A P-FET, SOT-23",
+   "specs": [
+    "Drain to input, source to load",
+    "Gate to GND through 4.7 kΩ",
+    "Drops 0.05 V; blocks swapped wires"
+   ],
+   "domain": "main"
+  },
+  {
+   "id": "j1",
+   "name": "Port A: I2C in (J1)",
+   "category": "field",
+   "zone": "edge_in",
+   "col": 1,
+   "row": 1,
+   "part": "JST XH B5B-XH-A, 5 pin, as J10",
+   "specs": [
+    "1 GND, 2 INT, 3 SDA, 4 SCL, 5 +5V",
+    "Same pinout as Port B: in or out"
+   ],
+   "domain": "main",
+   "io_v": 3.3
+  },
+  {
+   "id": "esd2",
+   "name": "ESD array (U4)",
+   "category": "field",
+   "zone": "protection",
+   "col": 1,
+   "row": 3,
+   "part": "SRV05-4, SOT-23-6",
+   "specs": [
+    "Clamps SDA, SCL, INT at Port B"
+   ],
+   "domain": "main",
+   "io_v": 3.3
+  },
+  {
+   "id": "j2",
+   "name": "Port B: I2C out (J2)",
+   "category": "field",
+   "zone": "edge_in",
+   "col": 1,
+   "row": 4,
+   "part": "JST XH B5B-XH-A, 5 pin, as J10",
+   "specs": [
+    "1 GND, 2 INT, 3 SDA, 4 SCL, 5 +5V",
+    "Same pinout as Port A: in or out"
+   ],
+   "domain": "main",
+   "io_v": 3.3
+  },
+  {
+   "id": "bulk",
+   "name": "Surge clamp + bulk (D1, C1, C7)",
+   "category": "power",
+   "zone": "conversion",
+   "col": 4,
+   "row": 0,
+   "part": "SMAJ5.0A, 2 × 10 µF, 100 µF 16 V",
+   "specs": [
+    "After Q1, so swapped wires don't trip F1",
+    "C7 damps ringing when plugged in live",
+    "D1 clamps short spikes, not a 12 V supply"
+   ],
+   "domain": "main"
+  },
+  {
+   "id": "esd1",
+   "name": "ESD array (U3)",
+   "category": "field",
+   "zone": "protection",
+   "col": 2,
+   "row": 1,
+   "part": "SRV05-4, SOT-23-6",
+   "specs": [
+    "Clamps SDA, SCL, INT at Port A",
+    "VP pin to +5V_L"
+   ],
+   "domain": "main",
+   "io_v": 3.3
+  },
+  {
+   "id": "rst",
+   "name": "INT to RESET# link",
+   "category": "other",
+   "zone": "protection",
+   "col": 2,
+   "row": 2,
+   "part": "4.7 kΩ pull-up to 3V3 + PCB bridge JP4",
+   "specs": [
+    "MCU pulses INT low to free a stuck bus",
+    "Resets the switch on every chained board"
+   ],
+   "domain": "main",
+   "io_v": 3.3
+  },
+  {
+   "id": "fuse",
+   "name": "Resettable fuse (F1)",
+   "category": "power",
+   "zone": "protection",
+   "col": 2,
+   "row": 0,
+   "part": "1206L110THYR, 1.1 A hold",
+   "specs": [
+    "Trips if a ribbon or board shorts",
+    "Display supply only"
+   ],
+   "domain": "main"
+  },
+  {
+   "id": "mux",
+   "name": "I2C switch (U1)",
+   "category": "comms",
+   "zone": "conversion",
+   "col": 4,
+   "row": 1,
+   "part": "TCA9548APWR, TSSOP-24",
+   "specs": [
+    "Address from J4: 0x77 down to 0x71",
+    "Cannot land on 0x70 (display drivers)",
+    "4.7 kΩ to 5V_D on each channel, always fitted"
+   ],
+   "domain": "main",
+   "waive": "Translates 3.3 V to 5 V by design"
+  },
+  {
+   "id": "pu",
+   "name": "Bus pull-ups (JP1, JP2)",
+   "category": "other",
+   "zone": "protection",
+   "col": 3,
+   "row": 1,
+   "part": "2 × 4.7 kΩ, then solder jumpers",
+   "specs": [
+    "SDA and SCL, open by default",
+    "Short both on ONE board in the chain"
+   ],
+   "domain": "main",
+   "passive": true
+  },
+  {
+   "id": "ldo",
+   "name": "3.3 V LDO (U2)",
+   "category": "power",
+   "zone": "conversion",
+   "col": 3,
+   "row": 3,
+   "part": "XC6206P332MR-G, SOT-23",
+   "specs": [
+    "10 µF in, 10 µF out",
+    "Feeds U1, JP1/JP2 and the INT pull-up"
+   ],
+   "domain": "main"
+  },
+  {
+   "id": "adr",
+   "name": "Board address (J4)",
+   "category": "other",
+   "zone": "protection",
+   "col": 3,
+   "row": 2,
+   "part": "2x3 2.54 mm header, one jumper per pin",
+   "specs": [
+    "Jumpers A0 = 1, A1 = 2, A2 = 4",
+    "Board 1: none, 0x77. Board 2: A0, 0x76",
+    "4.7 kΩ pull-up on A0, A1 and A2"
+   ],
+   "domain": "main",
+   "passive": true
+  },
+  {
+   "id": "tp",
+   "name": "Test pads",
+   "category": "processing",
+   "zone": "conversion",
+   "col": 4,
+   "row": 3,
+   "part": "Bare pads, bottom side",
+   "specs": [
+    "5V_L, 5V_IN, 5V_D, 3V3, GND, SDA, SCL, INT",
+    "No firmware, no debug port"
+   ],
+   "domain": "main",
+   "waive": "Passive pads"
+  },
+  {
+   "id": "p1",
+   "name": "Ribbon port 1 (P1)",
+   "category": "field",
+   "zone": "peripheral",
+   "col": 5,
+   "row": 0,
+   "part": "JST XH B4B-XH-A, 4 pin",
+   "specs": [
+    "1 5V, 2 SDA, 3 GND, 4 SCL"
+   ],
+   "domain": "main",
+   "io_v": 5.0,
+   "waive": "Internal ribbon, 20-50 cm; fused by F1"
+  },
+  {
+   "id": "p2",
+   "name": "Ribbon port 2 (P2)",
+   "category": "field",
+   "zone": "peripheral",
+   "col": 5,
+   "row": 1,
+   "part": "JST XH B4B-XH-A, 4 pin",
+   "specs": [
+    "1 5V, 2 SDA, 3 GND, 4 SCL"
+   ],
+   "domain": "main",
+   "io_v": 5.0,
+   "waive": "Internal ribbon, 20-50 cm; fused by F1"
+  },
+  {
+   "id": "p3",
+   "name": "Ribbon port 3 (P3)",
+   "category": "field",
+   "zone": "peripheral",
+   "col": 5,
+   "row": 2,
+   "part": "JST XH B4B-XH-A, 4 pin",
+   "specs": [
+    "1 5V, 2 SDA, 3 GND, 4 SCL"
+   ],
+   "domain": "main",
+   "io_v": 5.0,
+   "waive": "Internal ribbon, 20-50 cm; fused by F1"
+  },
+  {
+   "id": "p4",
+   "name": "Ribbon port 4 (P4)",
+   "category": "field",
+   "zone": "peripheral",
+   "col": 5,
+   "row": 3,
+   "part": "JST XH B4B-XH-A, 4 pin",
+   "specs": [
+    "1 5V, 2 SDA, 3 GND, 4 SCL"
+   ],
+   "domain": "main",
+   "io_v": 5.0,
+   "waive": "Internal ribbon, 20-50 cm; fused by F1"
+  }
+ ],
+ "connections": [
+  {
+   "from": "j3",
+   "to": "fuse",
+   "kind": "power",
+   "label": "+5V_IN"
+  },
+  {
+   "from": "fuse",
+   "to": "qrev",
+   "kind": "power",
+   "label": "550 mA peak"
+  },
+  {
+   "from": "qrev",
+   "to": "bulk",
+   "kind": "power",
+   "label": "+5V_D"
+  },
+  {
+   "from": "bulk",
+   "to": "p1",
+   "kind": "power",
+   "label": "+5V_D"
+  },
+  {
+   "from": "bulk",
+   "to": "mux",
+   "kind": "power",
+   "label": "+5V_D · pull-ups"
+  },
+  {
+   "from": "j1",
+   "to": "ldo",
+   "kind": "power",
+   "label": "+5V_L"
+  },
+  {
+   "from": "j1",
+   "to": "esd1",
+   "kind": "data",
+   "label": "SDA/SCL/INT · 3.3 V",
+   "protocol": "I2C",
+   "voltage": 3.3,
+   "dir": "both"
+  },
+  {
+   "from": "j1",
+   "to": "esd2",
+   "kind": "data",
+   "label": "SDA/SCL/INT to Port B",
+   "protocol": "I2C",
+   "voltage": 3.3,
+   "dir": "both"
+  },
+  {
+   "from": "j1",
+   "to": "j2",
+   "kind": "power",
+   "label": "+5V_L to Port B"
+  },
+  {
+   "from": "esd2",
+   "to": "j2",
+   "kind": "data",
+   "label": "SDA/SCL/INT",
+   "protocol": "I2C",
+   "voltage": 3.3,
+   "dir": "both"
+  },
+  {
+   "from": "ldo",
+   "to": "mux",
+   "kind": "power",
+   "label": "+3V3"
+  },
+  {
+   "from": "ldo",
+   "to": "pu",
+   "kind": "power",
+   "label": "+3V3 · 1.4 mA"
+  },
+  {
+   "from": "esd1",
+   "to": "pu",
+   "kind": "data",
+   "label": "SDA/SCL · 3.3 V",
+   "protocol": "I2C",
+   "voltage": 3.3,
+   "dir": "both"
+  },
+  {
+   "from": "pu",
+   "to": "mux",
+   "kind": "data",
+   "label": "SDA/SCL · 3.3 V",
+   "protocol": "I2C",
+   "voltage": 3.3,
+   "dir": "both"
+  },
+  {
+   "from": "esd1",
+   "to": "rst",
+   "kind": "gpio",
+   "label": "INT",
+   "voltage": 3.3
+  },
+  {
+   "from": "rst",
+   "to": "mux",
+   "kind": "gpio",
+   "label": "RESET# · 3.3 V",
+   "voltage": 3.3
+  },
+  {
+   "from": "adr",
+   "to": "mux",
+   "kind": "gpio",
+   "label": "A0, A1, A2",
+   "voltage": 3.3
+  },
+  {
+   "from": "ldo",
+   "to": "adr",
+   "kind": "power",
+   "label": "+3V3"
+  },
+  {
+   "from": "ldo",
+   "to": "tp",
+   "kind": "gpio",
+   "label": "Probe points",
+   "dir": "none",
+   "waive": "passive"
+  },
+  {
+   "from": "p1",
+   "to": "p2",
+   "kind": "power",
+   "label": "+5V_D rail"
+  },
+  {
+   "from": "p2",
+   "to": "p3",
+   "kind": "power",
+   "label": "+5V_D rail"
+  },
+  {
+   "from": "p3",
+   "to": "p4",
+   "kind": "power",
+   "label": "+5V_D rail"
+  },
+  {
+   "from": "mux",
+   "to": "p1",
+   "kind": "data",
+   "label": "CH0 · 5 V",
+   "protocol": "I2C",
+   "voltage": 5,
+   "dir": "both"
+  },
+  {
+   "from": "mux",
+   "to": "p2",
+   "kind": "data",
+   "label": "CH1 · 5 V",
+   "protocol": "I2C",
+   "voltage": 5,
+   "dir": "both"
+  },
+  {
+   "from": "mux",
+   "to": "p3",
+   "kind": "data",
+   "label": "CH2 · 5 V",
+   "protocol": "I2C",
+   "voltage": 5,
+   "dir": "both"
+  },
+  {
+   "from": "mux",
+   "to": "p4",
+   "kind": "data",
+   "label": "CH3 · 5 V",
+   "protocol": "I2C",
+   "voltage": 5,
+   "dir": "both"
+  }
+ ],
+ "rails": [
+  {
+   "id": "5vi",
+   "name": "+5V_IN",
+   "source": "psu",
+   "parent": null,
+   "type": "switch",
+   "vin": 5.0,
+   "vout": 5.0,
+   "rating_mA": 1000,
+   "vout_tol": 0.05,
+   "vin_min": 4.75,
+   "vin_max": 5.25,
+   "vin_range": [
+    4.69,
+    5.5
+   ],
+   "part": "5 V supply at J3 (requirement: 4.75-5.25 V, 1 A)",
+   "datasheet": "Requirement on the supply, not a measured rating. Range = what the board accepts at J3: 4.69 V keeps the furthest driver at 4.5 V after F1, Q1 and a 50 cm ribbon; 5.5 V is the driver maximum",
+   "loads": []
+  },
+  {
+   "id": "5vf",
+   "name": "+5V_F",
+   "source": "fuse",
+   "parent": "5vi",
+   "type": "switch",
+   "vin": 5.0,
+   "vout": 5.0,
+   "rating_mA": 1100,
+   "vout_tol": 0.07,
+   "vin_range": [
+    0,
+    8
+   ],
+   "derating": [
+    [
+     20,
+     100
+    ],
+    [
+     40,
+     84
+    ],
+    [
+     50,
+     75
+    ],
+    [
+     60,
+     73
+    ],
+    [
+     70,
+     59
+    ]
+   ],
+   "part": "1206L110THYR",
+   "datasheet": "Littelfuse 1206L: 1.10 A hold at 20 °C, 0.83 A at 50 °C, 8 V max, 0.04-0.21 Ω",
+   "loads": []
+  },
+  {
+   "id": "5vd",
+   "name": "+5V_D",
+   "source": "qrev",
+   "parent": "5vf",
+   "type": "switch",
+   "vin": 5.0,
+   "vout": 5.0,
+   "rating_mA": 4000,
+   "vout_tol": 0.08,
+   "vin_range": [
+    2.5,
+    12
+   ],
+   "derating": [
+    [
+     25,
+     100
+    ],
+    [
+     70,
+     80
+    ]
+   ],
+   "part": "AO3401A",
+   "datasheet": "AO3401A: -30 V, -4.0 A at 25 °C, 60 mΩ max at 4.5 V gate drive, ±12 V gate limit",
+   "loads": [
+    {
+     "block": "mux",
+     "typ_mA": 1,
+     "max_mA": 2.2,
+     "avg_mA": 1,
+     "basis": "estimate",
+     "note": "5 V pull-ups, open channel"
+    }
+   ]
+  },
+  {
+   "id": "5vl",
+   "name": "+5V_L",
+   "source": "host",
+   "parent": null,
+   "type": "switch",
+   "vin": 5.0,
+   "vout": 5.0,
+   "rating_mA": 50,
+   "vout_tol": 0.05,
+   "vin_min": 4.75,
+   "vin_max": 5.25,
+   "vin_range": [
+    4.0,
+    5.5
+   ],
+   "part": "MCU board 5 V (requirement: 50 mA)",
+   "datasheet": "Requirement on the MCU board. 50 mA covers six main boards; the budget shows one",
+   "loads": []
+  },
+  {
+   "id": "3v3",
+   "name": "+3V3",
+   "source": "ldo",
+   "parent": "5vl",
+   "type": "ldo",
+   "vin": 5.0,
+   "vout": 3.3,
+   "rating_mA": 100,
+   "vin_range": [
+    1.8,
+    6.0
+   ],
+   "vin_min": 4.75,
+   "vin_max": 5.25,
+   "vout_tol": 0.02,
+   "dropout_V": 0.25,
+   "theta_ja": 400,
+   "tj_max": 125,
+   "part": "XC6206P332MR-G",
+   "datasheet": "XC6206: 1.8-6.0 V in, 250 mV at 100 mA (3.0 V type), 250 mW SOT-23. Rated here at 100 mA, below the 200 mA headline",
+   "loads": [
+    {
+     "block": "mux",
+     "typ_mA": 0.1,
+     "max_mA": 0.2,
+     "avg_mA": 0.1,
+     "basis": "estimate",
+     "note": "U1 supply"
+    },
+    {
+     "block": "adr",
+     "typ_mA": 0.7,
+     "max_mA": 1.5,
+     "avg_mA": 0.7,
+     "basis": "estimate",
+     "note": "4.7 kΩ address resistors"
+    },
+    {
+     "block": "pu",
+     "typ_mA": 0.7,
+     "max_mA": 1.5,
+     "avg_mA": 0.7,
+     "basis": "estimate",
+     "note": "2 × 4.7 kΩ, jumpers closed"
+    },
+    {
+     "block": "rst",
+     "typ_mA": 0,
+     "max_mA": 0.8,
+     "avg_mA": 0,
+     "basis": "estimate",
+     "note": "4.7 kΩ pull-up"
+    }
+   ]
+  }
+ ]
+}

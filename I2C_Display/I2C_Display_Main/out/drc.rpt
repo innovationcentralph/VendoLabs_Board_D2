@@ -1,0 +1,14 @@
+** Drc report for I2C_Display_Main.kicad_pcb **
+** Created on 2026-12-24T16:43:08+0800 **
+
+** Found 1 DRC violations **
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(100.0000 mm, 108.5000 mm): Segment on Edge.Cuts
+    @(99.8500 mm, 88.8500 mm): Segment of J1 on F.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

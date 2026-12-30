@@ -1,0 +1,5 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "I2C_Display_7Seg")(type "KiCad")(uri "${KIPRJMOD}/lib/I2C_Display_7Seg.kicad_sym")(options "")(descr ""))
+  (lib (name "I2C_Display_7Seg_gen")(type "KiCad")(uri "${KIPRJMOD}/lib/I2C_Display_7Seg_gen.kicad_sym")(options "")(descr ""))
+)
